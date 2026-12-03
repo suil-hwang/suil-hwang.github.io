@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .c-top { fill: #175cd3; }
+    .c-left { fill: #dbeafe; }
+    .c-right { fill: #0b3a6e; }
+    .c-sub { fill: none; stroke: #fafbfc; stroke-width: 1; opacity: 0.45; }
+    .c-edge { fill: none; stroke: #0b3a6e; stroke-width: 1.6; stroke-linejoin: round; }
+    .c-node { fill: #fafbfc; stroke: #0b3a6e; stroke-width: 1.5; }
+    @media (prefers-color-scheme: dark) {
+      .c-top { fill: #6bb0fa; }
+      .c-left { fill: #1e3a5f; }
+      .c-right { fill: #14233c; }
+      .c-sub { stroke: #eef0f5; opacity: 0.42; }
+      .c-edge { stroke: #a6cbf7; }
+      .c-node { fill: #11141b; stroke: #eef0f5; }
+    }
+  </style>
+  <path class="c-top" d="M16 2.5 L27.69 9.25 L16 16 L4.31 9.25 Z" />
+  <path class="c-left" d="M4.31 9.25 L16 16 V29.5 L4.31 22.75 Z" />
+  <path class="c-right" d="M16 16 L27.69 9.25 V22.75 L16 29.5 Z" />
+  <path class="c-sub" d="M10.15 5.88 L21.85 12.62 M21.85 5.88 L10.15 12.62 M10.15 12.62 V26.12 M4.31 16 L16 22.75 M21.85 12.62 V26.12 M27.69 16 L16 22.75" />
+  <path class="c-edge" d="M16 2.5 L27.69 9.25 V22.75 L16 29.5 L4.31 22.75 V9.25 Z M4.31 9.25 L16 16 L27.69 9.25 M16 16 V29.5" />
+  <circle class="c-node" cx="16" cy="16" r="2.2" />
+</svg>

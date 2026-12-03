@@ -40,7 +40,8 @@ social:
 avatar: assets/img/suil_hwang.png
 avatar_avif: assets/img/suil_hwang.avif
 avatar_webp: assets/img/suil_hwang.webp
-favicon: assets/img/favicon.png
+favicon: assets/img/favicon.svg
+favicon_png: assets/img/favicon.png
 
 defaults:
   - scope:
