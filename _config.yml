@@ -1,7 +1,6 @@
 # Basic Information
 title: Suil Hwang
 position: PhD Student
-department: Department of Computer Science and Engineering
 lab_name: 3D Graphics Lab (3DGLab)
 lab_link: https://3dglab.github.io/
 affiliation: Hanyang University
@@ -16,9 +15,7 @@ description: >-
   3D Graphics Lab (3DGLab), Hanyang University, advised by Prof. Q Youn Hong.
 author:
   name: Suil Hwang
-  email: av600md@hanyang.ac.kr
   twitter: suil_hwang
-logo: /assets/img/og-image.png
 
 # Profile & Social Links
 google_scholar: https://scholar.google.com/citations?user=6nFk04UAAAAJ&hl=en
@@ -47,7 +44,11 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/img/og-image.png
+      image:
+        path: /assets/img/og-image.png
+        width: 512
+        height: 512
+        alt: "Portrait of Suil Hwang"
 
 # Site Options
 enable_footnote: true
@@ -66,14 +67,12 @@ sass:
 
 # Exclude from Site Generation
 exclude:
-  - Gemfile
-  - Gemfile.lock
   - LICENSE
   - README.md
   - vendor
-  - .serena
   - plan.md
   - tmp
+  - git-update.sh
 
 # Plugins
 plugins:

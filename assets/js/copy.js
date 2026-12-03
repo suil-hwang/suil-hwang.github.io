@@ -1,5 +1,28 @@
 const timers = new WeakMap();
+const frames = new WeakMap();
 let lastMessage = '';
+
+/**
+ * Fallback copy via temporary readonly textarea for restricted webviews or non-HTTPS contexts.
+ *
+ * @param {string} text Text to copy.
+ * @returns {boolean} Whether execCommand reported success.
+ */
+function legacyCopy(text) {
+  const previousFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
 
 /**
  * Display accessible copy status feedback and clear it after a delay.
@@ -10,6 +33,9 @@ let lastMessage = '';
 function report(button, ok) {
   const tip = button.nextElementSibling;
   clearTimeout(timers.get(button));
+  const pendingFrame = frames.get(button);
+  if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame);
+
   button.removeAttribute('data-copied');
   button.removeAttribute('data-failed');
 
@@ -22,9 +48,13 @@ function report(button, ok) {
   if (tip) tip.textContent = '';
   void button.offsetWidth;
   button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-  requestAnimationFrame(() => {
-    if (tip) tip.textContent = message;
-  });
+  frames.set(
+    button,
+    requestAnimationFrame(() => {
+      frames.delete(button);
+      if (tip) tip.textContent = message;
+    }),
+  );
 
   timers.set(
     button,
@@ -43,24 +73,39 @@ function report(button, ok) {
  * @param {HTMLElement} target Element whose text or value should be copied.
  */
 async function copy(button, target) {
-  const text = target.matches('input, textarea')
-    ? target.value
-    : target.innerText.trim();
+  const text = (
+    target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+      ? target.value
+      : target.textContent ?? ''
+  ).trim();
   if (!text) return;
 
   try {
-    await navigator.clipboard.writeText(text);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else if (!legacyCopy(text)) {
+      throw new Error('Copy failed');
+    }
     report(button, true);
   } catch {
-    report(button, false);
+    report(button, legacyCopy(text));
   }
 }
 
-if ('CommandEvent' in window) {
+const supportsInvokerCommands =
+  'CommandEvent' in window &&
+  'commandForElement' in HTMLButtonElement.prototype &&
+  'command' in HTMLButtonElement.prototype;
+
+if (supportsInvokerCommands) {
   document.addEventListener(
     'command',
     (event) => {
-      if (event.command.startsWith('--copy')) {
+      if (
+        event.command.startsWith('--copy') &&
+        event.source instanceof HTMLButtonElement &&
+        event.target instanceof HTMLElement
+      ) {
         copy(event.source, event.target);
       }
     },
@@ -68,10 +113,11 @@ if ('CommandEvent' in window) {
   );
 } else {
   document.addEventListener('click', (event) => {
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented || !(event.target instanceof Element)) return;
     const button = event.target.closest('button[command^="--copy"]');
-    if (!button) return;
-    const target = document.getElementById(button.getAttribute('commandfor'));
-    if (target) copy(button, target);
+    if (!(button instanceof HTMLButtonElement)) return;
+    const targetId = button.getAttribute('commandfor');
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (target instanceof HTMLElement) copy(button, target);
   });
 }

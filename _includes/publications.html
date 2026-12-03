@@ -17,8 +17,8 @@
             <img
               src="{{ pub.image | relative_url }}"
               alt="{{ pub.image_alt | default: pub.title | escape }}"
-              width="{{ pub.image_width }}"
-              height="{{ pub.image_height }}"
+              {% if pub.image_width %}width="{{ pub.image_width }}"{% endif %}
+              {% if pub.image_height %}height="{{ pub.image_height }}"{% endif %}
               decoding="async"
               {% if forloop.index > 2 %}loading="lazy"{% endif %}
               class="pub-teaser"
@@ -30,7 +30,7 @@
         <div class="pub-body">
           {% if pub.venue_short or pub.venue_track %}
           <div class="pub-meta">
-            <span class="pub-index">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
+            <span class="pub-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
             {% if pub.venue_short %}
             <span class="pub-meta-sep" aria-hidden="true">/</span>
             <span class="pub-venue-tag">{{ pub.venue_short | escape }}</span>
@@ -47,6 +47,7 @@
           <p class="pub-authors">{{ pub.authors }}</p>
           <p class="pub-venue">{{ pub.venue | escape }}</p>
 
+          {% if pub.doi or pub.pdf or pub.arxiv or pub.code or pub.page %}
           <div class="pub-actions">
             {% if pub.doi %}
             <a href="{{ pub.doi | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
@@ -74,6 +75,7 @@
             </a>
             {% endif %}
           </div>
+          {% endif %}
 
           {% if pub.bibtex %}
           <details class="bibtex-disclosure">

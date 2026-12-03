@@ -174,21 +174,23 @@
     color: var(--color-strong);
   }
 
-  .bibtex-disclosure::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-  }
-
-  .bibtex-disclosure:not([open])::details-content {
-    block-size: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
     .bibtex-disclosure::details-content {
-      transition:
-        block-size var(--duration-base) var(--ease-out),
-        content-visibility var(--duration-base) var(--ease-out) allow-discrete;
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .bibtex-disclosure:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .bibtex-disclosure::details-content {
+        transition:
+          block-size var(--duration-base) var(--ease-out),
+          content-visibility var(--duration-base) var(--ease-out) allow-discrete;
+      }
     }
   }
 
@@ -312,11 +314,11 @@
   }
 
   .copy-control--inline .copy-tip {
-    inset-block-end: auto;
-    inset-block-start: 50%;
-    inset-inline-start: calc(100% + 0.5rem);
-    inset-inline-end: auto;
-    transform: translateY(-50%);
+    inset-block-end: calc(100% + 0.375rem);
+    inset-block-start: auto;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    transform: none;
   }
 
   .bibtex-toolbar .copy-tip {

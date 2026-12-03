@@ -96,7 +96,7 @@
     height: auto;
   }
 
-  :where(a:any-link, button, summary, [tabindex="-1"]):focus-visible {
+  :where(a:any-link, button, summary, [tabindex="0"], [tabindex="-1"]):focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
@@ -149,7 +149,7 @@
 }
 
 @media (forced-colors: active) {
-  :where(a:any-link, button, summary, [tabindex="-1"]):focus-visible {
+  :where(a:any-link, button, summary, [tabindex="0"], [tabindex="-1"]):focus-visible {
     outline: 2px solid Highlight;
   }
 
