@@ -1,0 +1,86 @@
+@media print {
+  @layer print {
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    .page-shell {
+      display: block;
+      max-inline-size: none;
+      padding: 0.35in;
+    }
+
+    .profile-sidebar {
+      position: static;
+      max-block-size: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: start;
+      padding-block-end: 0.75rem;
+      margin-block-end: 1.25rem;
+      border-block-end: 1px solid #000000;
+    }
+
+    .avatar {
+      margin-block-end: 0;
+      flex: none;
+    }
+
+    .avatar img {
+      inline-size: 72pt;
+      block-size: 72pt;
+    }
+
+    .social-nav,
+    .skip-link,
+    .copy-control,
+    .bibtex-disclosure,
+    .site-footer {
+      display: none !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    strong,
+    a,
+    .pub-venue-tag {
+      color: #000000;
+    }
+
+    h2 {
+      border-block-end-color: #000000;
+    }
+
+    .pub-item,
+    .timeline-item {
+      break-inside: avoid;
+    }
+
+    .pub-card {
+      grid-template-columns: 1.8in 1fr;
+      gap: 0.25in;
+    }
+
+    .pub-media {
+      border-color: #999999;
+      background: #ffffff;
+      box-shadow: none;
+    }
+
+    .pub-btn {
+      border-color: #000000;
+      background: transparent;
+      color: #000000;
+      box-shadow: none;
+    }
+  }
+}

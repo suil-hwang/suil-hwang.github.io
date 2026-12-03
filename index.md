@@ -1,16 +1,68 @@
 ---
 layout: homepage
-title: "Suil Hwang &#124; Hanyang University"
+title: "Suil Hwang | Hanyang University"
 ---
 
-## About Me
+<section aria-labelledby="about-me">
+<h2 id="about-me">About Me</h2>
 
-I am an MS/PhD student in the [3D Graphics Lab](https://3dglab.github.io/) at [Hanyang University](https://www.hanyang.ac.kr/web/eng), advised by Prof. Q Youn Hong.
-My research interests include Computer Graphics and Geometry Processing.
+<p>
+  I am a PhD student in the Department of Computer Science and Engineering at
+  <a href="https://www.hanyang.ac.kr/web/eng" target="_blank" rel="noopener noreferrer">Hanyang University</a>
+  and a member of the
+  <a href="https://3dglab.github.io/" target="_blank" rel="noopener noreferrer">3D Graphics Lab (3DGLab)</a>,
+  advised by
+  <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof. Q Youn Hong</a>.
+</p>
 
-## News
+<p>
+  My research interests center on <strong>Computer Graphics</strong> and
+  <strong>Geometry Processing</strong>. I previously received dual
+  B.S. degrees in Applied Physics and Computer Science from Hanyang University.
+</p>
+</section>
 
-- **[Sep. 2026]** One paper has been accepted to Pacific Graphics 2026.
-- **[Mar. 2025]** I joined [3DGLab](https://3dglab.github.io/) at Hanyang University, advised by Prof. Q Youn Hong.
+<section aria-labelledby="news">
+<h2 id="news">News</h2>
 
-{% include publications.md %}
+<ul class="timeline-list" role="list">
+  <li class="timeline-item">
+    <span class="timeline-date">Sep 2026</span>
+    <span class="timeline-detail">
+      Our paper <a href="#pub-pg2026">&ldquo;Construction of Simple Quadrangulations of the Sphere at Skeletal Joints&rdquo;</a>
+      has been accepted to <em>Computer Graphics Forum</em> (Pacific Graphics 2026, Journal Track)
+    </span>
+  </li>
+  <li class="timeline-item">
+    <span class="timeline-date">Mar 2025</span>
+    <span class="timeline-detail">
+      Joined the <a href="https://3dglab.github.io/" target="_blank" rel="noopener noreferrer">3D Graphics Lab (3DGLab)</a>
+      at Hanyang University
+    </span>
+  </li>
+</ul>
+</section>
+
+{% include publications.html %}
+
+<section aria-labelledby="education">
+<h2 id="education">Education</h2>
+
+<ul class="timeline-list" role="list">
+  <li class="timeline-item">
+    <span class="timeline-date">Mar 2025 – Present</span>
+    <span class="timeline-detail">
+      <strong>PhD Student in Computer Science and Engineering</strong><br />
+      Hanyang University<br />
+      <span class="timeline-sub">Advisor: <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof. Q Youn Hong</a></span>
+    </span>
+  </li>
+  <li class="timeline-item">
+    <span class="timeline-date">Mar 2021 – Feb 2025</span>
+    <span class="timeline-detail">
+      <strong>B.S. in Applied Physics &amp; Computer Science (Double Major)</strong><br />
+      Hanyang University
+    </span>
+  </li>
+</ul>
+</section>

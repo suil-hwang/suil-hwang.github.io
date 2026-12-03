@@ -1,6 +1,9 @@
 # Basic Information
 title: Suil Hwang
-position: MS/PhD Student
+position: PhD Student
+department: Department of Computer Science and Engineering
+lab_name: 3D Graphics Lab (3DGLab)
+lab_link: https://3dglab.github.io/
 affiliation: Hanyang University
 affiliation_link: https://www.hanyang.ac.kr/web/eng
 email: av600md@hanyang.ac.kr
@@ -8,11 +11,14 @@ lang: en-US
 
 # Search Engine Optimization (SEO) & Social Sharing
 url: "https://suil-hwang.github.io"
-description: Suil Hwang's Personal Website.
+description: >-
+  Suil Hwang — PhD student in Computer Graphics and Geometry Processing at
+  3D Graphics Lab (3DGLab), Hanyang University, advised by Prof. Q Youn Hong.
 author:
   name: Suil Hwang
   email: av600md@hanyang.ac.kr
   twitter: suil_hwang
+logo: /assets/img/og-image.png
 
 # Profile & Social Links
 google_scholar: https://scholar.google.com/citations?user=6nFk04UAAAAJ&hl=en
@@ -20,21 +26,39 @@ cv_link: assets/files/Suil_Hwang_CV.pdf
 github_link: https://github.com/suil-hwang
 linkedin: https://www.linkedin.com/in/suilhwang
 twitter:
-  username: suil_hwang # jekyll-seo-tag reads twitter.username; the header link is built from it too
+  username: suil_hwang
+  card: summary
+social:
+  name: Suil Hwang
+  links:
+    - https://scholar.google.com/citations?user=6nFk04UAAAAJ&hl=en
+    - https://github.com/suil-hwang
+    - https://www.linkedin.com/in/suilhwang
+    - https://x.com/suil_hwang
 
 # Images (Profile picture and Favicon)
 avatar: assets/img/suil_hwang.png
+avatar_avif: assets/img/suil_hwang.avif
+avatar_webp: assets/img/suil_hwang.webp
 favicon: assets/img/favicon.png
 
-# Theme Options
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-image.png
+
+# Site Options
 enable_footnote: true
-auto_dark_mode: true
-font: "Sans Serif" # or "Serif"
 
 # Google Analytics ID
 google_analytics: G-1ERFJTSCW3
 
-# Sass / SCSS Configuration (Enable Production Minification)
+# Liquid & Sass Configuration
+liquid:
+  error_mode: strict
+  strict_filters: true
+
 sass:
   style: compressed
   fatal_deprecations: [import]

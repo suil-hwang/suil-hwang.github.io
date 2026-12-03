@@ -1,0 +1,42 @@
+@layer components {
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+  }
+
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timeline-detail {
+    min-inline-size: 0;
+  }
+
+  .timeline-sub {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+}
+
+@media screen and (max-width: 34rem) {
+  @layer components {
+    .timeline-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+}

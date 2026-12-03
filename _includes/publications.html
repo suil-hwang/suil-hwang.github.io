@@ -1,0 +1,111 @@
+<section aria-labelledby="publications">
+  <h2 id="publications">Publications</h2>
+
+  <ol class="pub-list" role="list">
+    {% for pub in site.data.publications.main %}
+    <li class="pub-item" id="{{ pub.id | escape }}">
+      <article class="pub-card">
+        {% if pub.image %}
+        <div class="pub-media">
+          <picture>
+            {% if pub.image_avif %}
+            <source type="image/avif" srcset="{{ pub.image_avif | relative_url }}" />
+            {% endif %}
+            {% if pub.image_webp %}
+            <source type="image/webp" srcset="{{ pub.image_webp | relative_url }}" />
+            {% endif %}
+            <img
+              src="{{ pub.image | relative_url }}"
+              alt="{{ pub.image_alt | default: pub.title | escape }}"
+              width="{{ pub.image_width }}"
+              height="{{ pub.image_height }}"
+              decoding="async"
+              {% if forloop.index > 2 %}loading="lazy"{% endif %}
+              class="pub-teaser"
+            />
+          </picture>
+        </div>
+        {% endif %}
+
+        <div class="pub-body">
+          {% if pub.venue_short or pub.venue_track %}
+          <div class="pub-meta">
+            <span class="pub-index">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
+            {% if pub.venue_short %}
+            <span class="pub-meta-sep" aria-hidden="true">/</span>
+            <span class="pub-venue-tag">{{ pub.venue_short | escape }}</span>
+            {% endif %}
+            {% if pub.venue_track %}
+            <span class="pub-meta-sep" aria-hidden="true">&middot;</span>
+            <span class="pub-venue-track">{{ pub.venue_track | escape }}</span>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <h3 class="pub-title">{{ pub.title | escape }}</h3>
+
+          <p class="pub-authors">{{ pub.authors }}</p>
+          <p class="pub-venue">{{ pub.venue | escape }}</p>
+
+          <div class="pub-actions">
+            {% if pub.doi %}
+            <a href="{{ pub.doi | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+              DOI<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+            </a>
+            {% endif %}
+            {% if pub.pdf %}
+            <a href="{{ pub.pdf | relative_url | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+              PDF<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+            </a>
+            {% endif %}
+            {% if pub.arxiv %}
+            <a href="{{ pub.arxiv | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+              arXiv<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+            </a>
+            {% endif %}
+            {% if pub.code %}
+            <a href="{{ pub.code | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+              Code<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+            </a>
+            {% endif %}
+            {% if pub.page %}
+            <a href="{{ pub.page | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+              Project Page<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+            </a>
+            {% endif %}
+          </div>
+
+          {% if pub.bibtex %}
+          <details class="bibtex-disclosure">
+            <summary class="bibtex-summary">
+              {% include icon.html name="chevron" %}
+              <span>BibTeX</span>
+            </summary>
+            <div class="bibtex-box">
+              <div class="bibtex-toolbar">
+                <span class="bibtex-label">BibTeX</span>
+                <span class="copy-control">
+                  <button
+                    type="button"
+                    class="copy-button"
+                    command="--copy"
+                    commandfor="bib-{{ pub.id | escape }}"
+                    aria-label="Copy BibTeX for {{ pub.title | escape }}"
+                  >
+                    <span class="copy-icon-default">{% include icon.html name="copy" %}</span>
+                    <span class="copy-icon-done">{% include icon.html name="check" %}</span>
+                    <span class="copy-label">Copy</span>
+                  </button>
+                  <span class="copy-tip" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-label="BibTeX citation for {{ pub.title | escape }}" tabindex="0"><code id="bib-{{ pub.id | escape }}">{{ pub.bibtex | strip | escape }}</code></pre>
+            </div>
+          </details>
+          {% endif %}
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

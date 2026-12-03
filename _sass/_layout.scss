@@ -1,0 +1,198 @@
+@layer layout {
+  .page-shell {
+    display: grid;
+    grid-template-columns: minmax(14.5rem, 16rem) minmax(0, 1fr);
+    grid-template-areas:
+      "sidebar main"
+      "sidebar footer";
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    row-gap: 2.5rem;
+    align-items: start;
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .profile-sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    inset-block-start: 2.5rem;
+    max-block-size: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-align: start;
+    padding-block: 0.25rem;
+  }
+
+  main {
+    grid-area: main;
+    min-inline-size: 0;
+    display: grid;
+    gap: 3rem;
+  }
+
+  main > section > :last-child {
+    margin-block-end: 0;
+  }
+
+  .site-footer {
+    grid-area: footer;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .avatar {
+    display: block;
+    margin-block-end: 1rem;
+  }
+
+  .avatar img {
+    display: block;
+    margin-inline: 0;
+    inline-size: 8rem;
+    block-size: 8rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+
+  .profile-identity h1 {
+    margin-block-end: 0.25rem;
+  }
+
+  .position {
+    margin-block: 0 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-strong);
+  }
+
+  .affiliation {
+    margin-block: 0 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .affiliation a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .affiliation a:hover,
+  .affiliation a:focus-visible {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+
+  .contact {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-block-end: 1rem;
+  }
+
+  .email-text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .social-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.25rem;
+  }
+
+  .social-list a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .social-list a:hover,
+  .social-list a:focus-visible {
+    background-color: var(--color-social-hover);
+    color: var(--color-strong);
+    text-decoration: none;
+  }
+
+  .social-list a:active {
+    transform: scale(0.96);
+  }
+
+  .social-list .icon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+}
+
+@media (pointer: coarse) {
+  @layer layout {
+    .social-list a {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+}
+
+@media screen and (max-width: 56rem) {
+  @layer layout {
+    .page-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "sidebar"
+        "main"
+        "footer";
+      max-inline-size: 46rem;
+      row-gap: 2rem;
+      padding-block: 1.5rem 2.5rem;
+    }
+
+    .profile-sidebar {
+      position: static;
+      max-block-size: none;
+      overflow-y: visible;
+      text-align: center;
+      padding-block-end: 1.5rem;
+      border-block-end: 1px solid var(--color-border);
+    }
+
+    .avatar img {
+      inline-size: 7rem;
+      block-size: 7rem;
+      margin-inline: auto;
+    }
+
+    .contact {
+      justify-content: center;
+    }
+
+    .social-list {
+      justify-content: center;
+    }
+  }
+}

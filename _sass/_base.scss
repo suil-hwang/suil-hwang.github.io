@@ -1,0 +1,161 @@
+@layer base {
+  html {
+    box-sizing: border-box;
+    font-size: 100%;
+    scroll-behavior: smooth;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-strong);
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-block: 0 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid var(--color-border);
+    margin-block-end: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin-block: 0 1rem;
+    max-inline-size: 65ch;
+    text-wrap: pretty;
+  }
+
+  strong {
+    color: var(--color-strong);
+    font-weight: 500;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  pre {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-code-bg);
+    color: var(--color-strong);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  img {
+    max-inline-size: 100%;
+    height: auto;
+  }
+
+  :where(a:any-link, button, summary, [tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-strong);
+    color: var(--color-bg);
+    border-radius: var(--radius-xs);
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, summary, [tabindex="-1"]):focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .pub-btn,
+  .copy-button,
+  .pub-media {
+    border: 1px solid ButtonText;
+  }
+}
