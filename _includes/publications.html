@@ -4,48 +4,46 @@
   <ol class="pub-list" role="list">
     {% for pub in site.data.publications.main %}
     <li class="pub-item" id="{{ pub.id | escape }}">
+      {%- assign figure_data = nil -%}
+      {%- if pub.figure_data -%}{%- assign figure_data = site.data.figures[pub.figure_data] -%}{%- endif -%}
       <article class="pub-card">
-        {% if pub.image %}
+        {% if figure_data %}
+        <div
+          class="sqs-figure"
+          data-sqs-figure
+          data-sqs-yaw="{{ pub.figure_yaw | default: 40 }}"
+          data-sqs-pitch="{{ pub.figure_pitch | default: 20 }}"
+          data-sqs-label="{{ pub.figure_label | default: pub.image_alt | escape }}"
+        >
+          <div class="pub-media">
+            {% if pub.image %}<noscript>{% include pub-picture.html pub=pub %}</noscript>{% endif %}
+          </div>
+          <p class="sqs-hint" aria-hidden="true" hidden>
+            <span class="sqs-hint-mouse">Click and drag to rotate</span>
+            <span class="sqs-hint-touch">Drag sideways to rotate</span>
+          </p>
+          <script type="application/json" class="sqs-data">{{ figure_data | jsonify | replace: '</', '<\/' }}</script>
+        </div>
+        {% elsif pub.image %}
         <div class="pub-media">
-          <picture>
-            {% if pub.image_avif %}
-            <source type="image/avif" srcset="{{ pub.image_avif | relative_url }}" />
-            {% endif %}
-            {% if pub.image_webp %}
-            <source type="image/webp" srcset="{{ pub.image_webp | relative_url }}" />
-            {% endif %}
-            <img
-              src="{{ pub.image | relative_url }}"
-              alt="{{ pub.image_alt | default: pub.title | escape }}"
-              {% if pub.image_width %}width="{{ pub.image_width }}"{% endif %}
-              {% if pub.image_height %}height="{{ pub.image_height }}"{% endif %}
-              decoding="async"
-              {% if forloop.index > 2 %}loading="lazy"{% endif %}
-              class="pub-teaser"
-            />
-          </picture>
+          {% if forloop.index > 2 %}
+          {% include pub-picture.html pub=pub lazy=true %}
+          {% else %}
+          {% include pub-picture.html pub=pub %}
+          {% endif %}
         </div>
         {% endif %}
 
         <div class="pub-body">
-          {% if pub.venue_short or pub.venue_track %}
-          <div class="pub-meta">
-            <span class="pub-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-            {% if pub.venue_short %}
-            <span class="pub-meta-sep" aria-hidden="true">/</span>
-            <span class="pub-venue-tag">{{ pub.venue_short | escape }}</span>
-            {% endif %}
-            {% if pub.venue_track %}
-            <span class="pub-meta-sep" aria-hidden="true">&middot;</span>
-            <span class="pub-venue-track">{{ pub.venue_track | escape }}</span>
-            {% endif %}
-          </div>
-          {% endif %}
-
           <h3 class="pub-title">{{ pub.title | escape }}</h3>
 
           <p class="pub-authors">{{ pub.authors }}</p>
-          <p class="pub-venue">{{ pub.venue | escape }}</p>
+          <p class="pub-venue">
+            <cite>{{ pub.venue | escape }}</cite>
+            {%- if pub.venue_short %}
+            ({{ pub.venue_short | escape }}{% if pub.venue_track %}, {{ pub.venue_track | escape }}{% endif %})
+            {%- endif %}
+          </p>
 
           {% if pub.doi or pub.pdf or pub.arxiv or pub.code or pub.page %}
           <div class="pub-actions">

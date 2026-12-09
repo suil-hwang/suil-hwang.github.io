@@ -1,34 +1,35 @@
 @layer layout {
   .page-shell {
+    --page-block: clamp(3rem, 7vw, 5rem);
+
     display: grid;
-    grid-template-columns: minmax(14.5rem, 16rem) minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 40rem);
     grid-template-areas:
       "sidebar main"
       "sidebar footer";
-    column-gap: clamp(2rem, 4vw, 3.5rem);
-    row-gap: 2.5rem;
+    justify-content: center;
+    column-gap: clamp(2.5rem, 6vw, 5rem);
+    row-gap: 4rem;
     align-items: start;
-    max-inline-size: 64rem;
+    max-inline-size: 66rem;
     margin-inline: auto;
-    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+    padding: var(--page-block) clamp(1.25rem, 4vw, 2.5rem);
   }
 
   .profile-sidebar {
     grid-area: sidebar;
     position: sticky;
-    inset-block-start: 2.5rem;
-    max-block-size: calc(100dvh - 5rem);
+    inset-block-start: var(--page-block);
+    max-block-size: calc(100dvh - 2 * var(--page-block));
     overflow-y: auto;
     overscroll-behavior: contain;
-    text-align: start;
-    padding-block: 0.25rem;
   }
 
   main {
     grid-area: main;
     min-inline-size: 0;
     display: grid;
-    gap: 3rem;
+    gap: 4rem;
   }
 
   main > section > :last-child {
@@ -40,7 +41,7 @@
     padding-block-start: 1.25rem;
     border-block-start: 1px solid var(--color-border);
     color: var(--color-text-muted);
-    font-size: 0.75rem;
+    font-size: var(--text-meta);
   }
 
   .site-footer p {
@@ -48,59 +49,61 @@
   }
 
   .avatar {
+    grid-area: avatar;
     display: block;
-    margin-block-end: 1rem;
+    margin-block-end: 1.25rem;
   }
 
   .avatar img {
     display: block;
-    margin-inline: 0;
-    inline-size: 8rem;
-    block-size: 8rem;
+    inline-size: 7rem;
+    block-size: 7rem;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid var(--color-border);
   }
 
+  .profile-identity {
+    grid-area: identity;
+    min-inline-size: 0;
+  }
+
   .profile-identity h1 {
-    margin-block-end: 0.25rem;
+    margin-block-end: 0.75rem;
   }
 
   .position {
     margin-block: 0 0.25rem;
-    font-size: 0.9375rem;
     font-weight: 500;
     color: var(--color-strong);
   }
 
   .affiliation {
-    margin-block: 0 1rem;
-    font-size: 0.875rem;
+    margin-block: 0;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 
   .affiliation a {
-    color: var(--color-text-muted);
+    color: var(--color-text);
     text-decoration: none;
   }
 
   .affiliation a:hover,
   .affiliation a:focus-visible {
-    color: var(--color-link-hover);
+    color: var(--color-accent);
     text-decoration: underline;
   }
 
   .contact {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 0.25rem;
-    margin-block-end: 1rem;
+    margin-block-start: 1rem;
   }
 
   .email-text {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-ui);
     color: var(--color-text-muted);
     -webkit-user-select: none;
     user-select: none;
@@ -108,52 +111,50 @@
     cursor: default;
   }
 
+  .social-nav {
+    grid-area: links;
+    margin-block-start: 1.25rem;
+  }
+
   .social-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.25rem;
+    display: grid;
+    font-size: var(--text-ui);
   }
 
   .social-list a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-inline-size: 2.25rem;
-    min-block-size: 2.25rem;
-    border-radius: 50%;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
-  }
-
-  .social-list a:hover,
-  .social-list a:focus-visible {
-    background-color: var(--color-social-hover);
+    gap: 0.625rem;
+    min-block-size: 2rem;
     color: var(--color-strong);
     text-decoration: none;
   }
 
-  .social-list a:active {
-    transform: scale(0.96);
+  .social-list a:hover,
+  .social-list a:focus-visible {
+    color: var(--color-accent);
   }
 
   .social-list .icon {
-    inline-size: 1.125rem;
-    block-size: 1.125rem;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .social-list a:hover .icon,
+  .social-list a:focus-visible .icon {
+    color: currentColor;
   }
 }
 
 @media (pointer: coarse) {
   @layer layout {
     .social-list a {
-      min-inline-size: 2.75rem;
       min-block-size: 2.75rem;
     }
   }
@@ -162,37 +163,75 @@
 @media screen and (max-width: 56rem) {
   @layer layout {
     .page-shell {
+      --page-block: 2rem;
+
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         "sidebar"
         "main"
         "footer";
-      max-inline-size: 46rem;
-      row-gap: 2rem;
-      padding-block: 1.5rem 2.5rem;
+      max-inline-size: 44rem;
+      row-gap: 3rem;
+    }
+
+    main {
+      gap: 3rem;
     }
 
     .profile-sidebar {
       position: static;
       max-block-size: none;
       overflow-y: visible;
-      text-align: center;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "avatar identity"
+        "links links";
+      column-gap: 1.25rem;
+      align-items: start;
       padding-block-end: 1.5rem;
       border-block-end: 1px solid var(--color-border);
     }
 
+    .avatar {
+      margin-block-end: 0;
+    }
+
     .avatar img {
-      inline-size: 7rem;
-      block-size: 7rem;
-      margin-inline: auto;
+      inline-size: 5.5rem;
+      block-size: 5.5rem;
+    }
+
+    .profile-identity h1 {
+      font-size: 2rem;
+      margin-block-end: 0.5rem;
     }
 
     .contact {
-      justify-content: center;
+      margin-block-start: 0.5rem;
+    }
+
+    .social-nav {
+      margin-block-start: 1rem;
     }
 
     .social-list {
-      justify-content: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+    }
+  }
+}
+
+@media screen and (max-width: 34rem) {
+  @layer layout {
+    /* Lets the five profile links share one row on a 375px phone. */
+    .social-list {
+      column-gap: 0.5rem;
+    }
+
+    .social-list a {
+      gap: 0.3125rem;
     }
   }
 }

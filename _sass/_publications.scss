@@ -4,7 +4,7 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 2rem;
+    gap: 3rem;
   }
 
   .pub-item {
@@ -21,22 +21,16 @@
 
   @container pub-card (inline-size >= 34rem) {
     .pub-card {
-      grid-template-columns: minmax(12.5rem, 15.5rem) minmax(0, 1fr);
+      grid-template-columns: 12.5rem minmax(0, 1fr);
       gap: 1.5rem;
     }
   }
 
   .pub-media {
-    aspect-ratio: 16 / 9;
-    background: radial-gradient(
-      circle at 50% 45%,
-      var(--color-media-glow) 0%,
-      var(--color-media-bg) 100%
-    );
-    border: 1px solid var(--color-media-border);
+    aspect-ratio: 16 / 10;
+    padding: 0.5rem;
+    background-color: var(--color-surface);
     border-radius: var(--radius-md);
-    padding: 0.75rem;
-    box-shadow: inset 0 1px 0 var(--color-btn-highlight);
     overflow: clip;
   }
 
@@ -57,45 +51,28 @@
     min-inline-size: 0;
   }
 
-  .pub-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-block-end: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+  .pub-title {
+    margin-block: 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--text-title);
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-  }
-
-  .pub-venue-tag {
+    line-height: 1.25;
+    letter-spacing: -0.005em;
     color: var(--color-strong);
   }
 
-  .pub-meta-sep {
-    opacity: 0.5;
-  }
-
-  .pub-title {
-    margin-block: 0 0.25rem;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--color-pub-title);
-  }
-
   .pub-authors {
-    margin-block: 0 0.25rem;
-    font-size: 0.9375rem;
+    margin-block: 0 0.125rem;
   }
 
   .pub-venue {
-    margin-block: 0 0.75rem;
-    font-size: 0.875rem;
-    font-style: normal;
+    margin-block: 0;
+    font-size: 0.9375rem;
     color: var(--color-text-muted);
+  }
+
+  .pub-venue cite {
+    color: var(--color-text);
   }
 
   .pub-actions {
@@ -103,6 +80,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+    margin-block-start: 1rem;
   }
 
   .pub-btn {
@@ -110,14 +88,14 @@
     align-items: center;
     justify-content: center;
     min-block-size: 2rem;
-    padding: 0.25rem 0.75rem;
+    padding: 0 0.75rem;
     border: 1px solid var(--color-btn-border);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-surface);
-    box-shadow: inset 0 1px 0 var(--color-btn-highlight);
+    border-radius: var(--radius-md);
+    background-color: transparent;
     color: var(--color-strong);
-    font-size: 0.875rem;
+    font-size: var(--text-ui);
     font-weight: 500;
+    line-height: 1.2;
     text-decoration: none;
     transition:
       color var(--duration-fast) var(--ease-out),
@@ -128,10 +106,9 @@
 
   .pub-btn:hover,
   .pub-btn:focus-visible {
-    color: var(--color-link-hover);
-    border-color: var(--color-link);
-    background-color: var(--color-btn-hover-bg);
-    text-decoration: none;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
   }
 
   .pub-btn:active {
@@ -149,8 +126,7 @@
     list-style: none;
     cursor: pointer;
     min-block-size: 2rem;
-    padding-inline: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-ui);
     font-weight: 500;
     color: var(--color-text-muted);
     user-select: none;
@@ -219,9 +195,7 @@
   }
 
   .bibtex-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: var(--text-meta);
     color: var(--color-text-muted);
   }
 
@@ -240,11 +214,11 @@
     min-block-size: 1.75rem;
     padding: 0.25rem 0.5rem;
     border: 1px solid var(--color-btn-border);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-sm);
     background-color: var(--color-bg);
     color: var(--color-strong);
     font-family: inherit;
-    font-size: 0.75rem;
+    font-size: var(--text-meta);
     font-weight: 500;
     cursor: pointer;
     transition:
@@ -255,8 +229,6 @@
   }
 
   .copy-button--compact {
-    min-inline-size: 1.75rem;
-    min-block-size: 1.75rem;
     padding: 0.25rem;
     border-color: transparent;
     background-color: transparent;
@@ -265,9 +237,9 @@
 
   .copy-button:hover,
   .copy-button:focus-visible {
-    color: var(--color-link-hover);
-    border-color: var(--color-link);
-    background-color: var(--color-btn-hover-bg);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
   }
 
   .copy-button:active {
@@ -287,8 +259,8 @@
   }
 
   .copy-button[data-copied] {
-    border-color: var(--color-link);
-    color: var(--color-link-hover);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .copy-button[data-failed] {
@@ -302,23 +274,15 @@
     inset-inline-end: 0;
     z-index: 10;
     padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-sm);
     background-color: var(--color-strong);
     color: var(--color-bg);
-    font-size: 0.75rem;
+    font-size: var(--text-meta);
     font-weight: 500;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--duration-fast) var(--ease-out);
-  }
-
-  .copy-control--inline .copy-tip {
-    inset-block-end: calc(100% + 0.375rem);
-    inset-block-start: auto;
-    inset-inline-end: 0;
-    inset-inline-start: auto;
-    transform: none;
   }
 
   .bibtex-toolbar .copy-tip {

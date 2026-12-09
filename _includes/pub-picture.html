@@ -1,0 +1,17 @@
+<picture{% if include.class %} class="{{ include.class }}"{% endif %}>
+  {% if include.pub.image_avif %}
+  <source type="image/avif" srcset="{{ include.pub.image_avif | relative_url }}" />
+  {% endif %}
+  {% if include.pub.image_webp %}
+  <source type="image/webp" srcset="{{ include.pub.image_webp | relative_url }}" />
+  {% endif %}
+  <img
+    src="{{ include.pub.image | relative_url }}"
+    alt="{{ include.pub.image_alt | default: include.pub.title | escape }}"
+    {% if include.pub.image_width %}width="{{ include.pub.image_width }}"{% endif %}
+    {% if include.pub.image_height %}height="{{ include.pub.image_height }}"{% endif %}
+    decoding="async"
+    {% if include.lazy %}loading="lazy"{% endif %}
+    class="pub-teaser"
+  />
+</picture>

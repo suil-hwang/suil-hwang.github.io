@@ -1,0 +1,71 @@
+// Interactive SQS figure (assets/js/sqs-figure.js): a canvas drawn in the
+// publication's thumbnail box, in place of the teaser image and at its size.
+// Without JavaScript the teaser image shows there instead.
+
+@layer components {
+  .sqs-figure {
+    /* Sampled from the paper's teaser (a Polyscope render in the SQS editor
+       palette): yellow dual edges, red dual vertices, magenta primal graph on
+       an opaque blue sphere. The sphere is opaque, so one palette reads on
+       light and dark pages alike, as the image did. */
+    --fig-sphere: #a2b8dc;
+    --fig-dual: #d8da36;
+    --fig-dual-vertex: #cd2829;
+    --fig-primal: #b52bbf;
+    --fig-primal-vertex: #b52bbf;
+  }
+
+  .sqs-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .sqs-canvas.is-dragging {
+    cursor: grabbing;
+  }
+
+  /* The thumbnail box clips its content, so the focus ring goes on the box. */
+  .sqs-canvas:focus-visible {
+    outline: none;
+  }
+
+  .pub-media:has(> .sqs-canvas:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .sqs-hint {
+    margin: 0.5rem 0 0;
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .sqs-hint-touch {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  @layer components {
+    .sqs-hint-mouse {
+      display: none;
+    }
+
+    .sqs-hint-touch {
+      display: inline;
+    }
+  }
+}
+
+@media print {
+  @layer print {
+    .sqs-hint {
+      display: none !important;
+    }
+  }
+}

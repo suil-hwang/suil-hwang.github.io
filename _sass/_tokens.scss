@@ -1,149 +1,58 @@
 @layer tokens {
   :root {
-  color-scheme: light dark;
+    color-scheme: light dark;
 
-  --font-sans:
-    "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  --font-mono:
-    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    monospace;
+    /* Newsreader (optical sizes) sets the name, section titles and paper
+       titles; Inter keeps text and metadata crisp at small sizes and 1x DPR. */
+    --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --font-text:
+      "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    --font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
+    --text-meta: 0.8125rem;
+    --text-ui: 0.875rem;
+    --text-body: 1rem;
+    --text-title: 1.375rem;
+    --text-section: 1.75rem;
+    --text-name: 2.25rem;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 200ms;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
 
-  /* Raw light palette (ink-tinted neutral ramp + restrained cobalt accent) */
-  --bg-light: #fafbfc;
-  --surface-light: #f1f4f8;
-  --code-bg-light: #f3f5f8;
-  --strong-light: #111827;
-  --text-light: #475467;
-  --text-muted-light: #667085;
-  --pub-title-light: #0b3a6e;
-  --link-light: #175cd3;
-  --link-hover-light: #0b3a6e;
-  --border-light: rgba(17, 24, 39, 0.09);
-  --btn-border-light: rgba(17, 24, 39, 0.16);
-  --btn-hover-bg-light: #e7eef8;
-  --social-hover-light: rgba(17, 24, 39, 0.06);
-  --media-bg-light: #f2f5f9;
-  --media-glow-light: #ffffff;
-  --media-border-light: rgba(17, 24, 39, 0.09);
-  --note-light: #b92b1c;
-  --btn-highlight-light: rgba(255, 255, 255, 0.7);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
 
-  /* Raw dark palette (ink-tinted studio viewport ramp) */
-  --bg-dark: #11141b;
-  --surface-dark: #191d27;
-  --code-bg-dark: #141820;
-  --strong-dark: #eef0f5;
-  --text-dark: #b6bece;
-  --text-muted-dark: #858fa3;
-  --pub-title-dark: #a6cbf7;
-  --link-dark: #6bb0fa;
-  --link-hover-dark: #a8d1ff;
-  --border-dark: rgba(238, 240, 245, 0.09);
-  --btn-border-dark: rgba(238, 240, 245, 0.14);
-  --btn-hover-bg-dark: #222938;
-  --social-hover-dark: rgba(238, 240, 245, 0.08);
-  --media-bg-dark: #171b24;
-  --media-glow-dark: #252c3b;
-  --media-border-dark: rgba(238, 240, 245, 0.09);
-  --note-dark: #f87171;
-  --btn-highlight-dark: rgba(255, 255, 255, 0.07);
-
-  /* Semantic tokens (light default + media query fallback) */
-  --color-bg: var(--bg-light);
-  --color-surface: var(--surface-light);
-  --color-code-bg: var(--code-bg-light);
-  --color-strong: var(--strong-light);
-  --color-text: var(--text-light);
-  --color-text-muted: var(--text-muted-light);
-  --color-pub-title: var(--pub-title-light);
-  --color-link: var(--link-light);
-  --color-link-hover: var(--link-hover-light);
-  --color-border: var(--border-light);
-  --color-btn-border: var(--btn-border-light);
-  --color-btn-hover-bg: var(--btn-hover-bg-light);
-  --color-social-hover: var(--social-hover-light);
-  --color-media-bg: var(--media-bg-light);
-  --color-media-glow: var(--media-glow-light);
-  --color-media-border: var(--media-border-light);
-  --color-note: var(--note-light);
-  --color-btn-highlight: var(--btn-highlight-light);
+    /* Neutral paper and ink with one accent: Hanyang University blue. */
+    --color-bg: #fbfbfb;
+    --color-surface: #f1f2f4;
+    --color-code-bg: #f5f6f7;
+    --color-strong: #15171c;
+    --color-text: #3d424c;
+    --color-text-muted: #686e79;
+    --color-accent: #0e4a84;
+    --color-accent-soft: rgba(14, 74, 132, 0.3);
+    --color-border: rgba(21, 23, 28, 0.1);
+    --color-btn-border: rgba(21, 23, 28, 0.18);
+    --color-note: #b42318;
+  }
 
   @media screen and (prefers-color-scheme: dark) {
-    --color-bg: var(--bg-dark);
-    --color-surface: var(--surface-dark);
-    --color-code-bg: var(--code-bg-dark);
-    --color-strong: var(--strong-dark);
-    --color-text: var(--text-dark);
-    --color-text-muted: var(--text-muted-dark);
-    --color-pub-title: var(--pub-title-dark);
-    --color-link: var(--link-dark);
-    --color-link-hover: var(--link-hover-dark);
-    --color-border: var(--border-dark);
-    --color-btn-border: var(--btn-border-dark);
-    --color-btn-hover-bg: var(--btn-hover-bg-dark);
-    --color-social-hover: var(--social-hover-dark);
-    --color-media-bg: var(--media-bg-dark);
-    --color-media-glow: var(--media-glow-dark);
-    --color-media-border: var(--media-border-dark);
-    --color-note: var(--note-dark);
-    --color-btn-highlight: var(--btn-highlight-dark);
-  }
-
-  @supports (color: light-dark(white, black)) {
-    --color-bg: light-dark(var(--bg-light), var(--bg-dark));
-    --color-surface: light-dark(var(--surface-light), var(--surface-dark));
-    --color-code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
-    --color-strong: light-dark(var(--strong-light), var(--strong-dark));
-    --color-text: light-dark(var(--text-light), var(--text-dark));
-    --color-text-muted: light-dark(
-      var(--text-muted-light),
-      var(--text-muted-dark)
-    );
-    --color-pub-title: light-dark(
-      var(--pub-title-light),
-      var(--pub-title-dark)
-    );
-    --color-link: light-dark(var(--link-light), var(--link-dark));
-    --color-link-hover: light-dark(
-      var(--link-hover-light),
-      var(--link-hover-dark)
-    );
-    --color-border: light-dark(var(--border-light), var(--border-dark));
-    --color-btn-border: light-dark(
-      var(--btn-border-light),
-      var(--btn-border-dark)
-    );
-    --color-btn-hover-bg: light-dark(
-      var(--btn-hover-bg-light),
-      var(--btn-hover-bg-dark)
-    );
-    --color-social-hover: light-dark(
-      var(--social-hover-light),
-      var(--social-hover-dark)
-    );
-    --color-media-bg: light-dark(var(--media-bg-light), var(--media-bg-dark));
-    --color-media-glow: light-dark(
-      var(--media-glow-light),
-      var(--media-glow-dark)
-    );
-    --color-media-border: light-dark(
-      var(--media-border-light),
-      var(--media-border-dark)
-    );
-    --color-note: light-dark(var(--note-light), var(--note-dark));
-    --color-btn-highlight: light-dark(
-      var(--btn-highlight-light),
-      var(--btn-highlight-dark)
-    );
-  }
+    :root {
+      --color-bg: #131518;
+      --color-surface: #1c1f24;
+      --color-code-bg: #181b20;
+      --color-strong: #eceef1;
+      --color-text: #c4c8cf;
+      --color-text-muted: #9097a2;
+      /* The same blue lifted for dark surfaces. */
+      --color-accent: #93bbe9;
+      --color-accent-soft: rgba(147, 187, 233, 0.38);
+      --color-border: rgba(236, 238, 241, 0.1);
+      --color-btn-border: rgba(236, 238, 241, 0.2);
+      --color-note: #f97066;
+    }
   }
 }

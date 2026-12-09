@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
     <title>{{ page.title | default: site.title | escape }}</title>
     {% seo title=false %}
 
@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400..600&family=Newsreader:opsz,wght@6..72,400..500&display=swap"
     />
 
     <link
@@ -109,8 +109,8 @@
           <img
             src="{{ site.avatar | relative_url }}"
             alt="Portrait of {{ site.title | escape }}"
-            width="128"
-            height="128"
+            width="112"
+            height="112"
             fetchpriority="high"
             decoding="async"
           />
@@ -164,9 +164,9 @@
                 href="{{ site.google_scholar | escape }}"
                 target="_blank"
                 rel="me noopener noreferrer"
-                aria-label="Google Scholar"
               >
                 {% include icon.html name="scholar" %}
+                <span>Scholar</span>
               </a>
             </li>
             {% endif %}
@@ -176,9 +176,9 @@
                 href="{{ site.cv_link | relative_url | escape }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Curriculum Vitae"
               >
                 {% include icon.html name="cv" %}
+                <span>CV</span>
               </a>
             </li>
             {% endif %}
@@ -188,9 +188,9 @@
                 href="{{ site.github_link | escape }}"
                 target="_blank"
                 rel="me noopener noreferrer"
-                aria-label="GitHub"
               >
                 {% include icon.html name="github" %}
+                <span>GitHub</span>
               </a>
             </li>
             {% endif %}
@@ -200,9 +200,9 @@
                 href="{{ site.linkedin | escape }}"
                 target="_blank"
                 rel="me noopener noreferrer"
-                aria-label="LinkedIn"
               >
                 {% include icon.html name="linkedin" %}
+                <span>LinkedIn</span>
               </a>
             </li>
             {% endif %}
@@ -212,9 +212,9 @@
                 href="https://x.com/{{ site.twitter.username | escape }}"
                 target="_blank"
                 rel="me noopener noreferrer"
-                aria-label="X (Twitter)"
               >
                 {% include icon.html name="x" %}
+                <span>X</span>
               </a>
             </li>
             {% endif %}
@@ -224,9 +224,9 @@
                 href="{{ site.orcid | escape }}"
                 target="_blank"
                 rel="me noopener noreferrer"
-                aria-label="ORCID"
               >
                 {% include icon.html name="orcid" %}
+                <span>ORCID</span>
               </a>
             </li>
             {% endif %}
@@ -249,6 +249,14 @@
       type="module"
       src="{{ '/assets/js/copy.js' | relative_url }}?v={{ asset_version }}"
     ></script>
+
+    {%- assign interactive_figures = site.data.publications.main | where_exp: "pub", "pub.figure_data" -%}
+    {% if interactive_figures.size > 0 %}
+    <script
+      type="module"
+      src="{{ '/assets/js/sqs-figure.js' | relative_url }}?v={{ asset_version }}"
+    ></script>
+    {% endif %}
 
     {% if site.google_analytics and jekyll.environment == "production" %}
     <script

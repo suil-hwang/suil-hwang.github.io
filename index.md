@@ -4,7 +4,7 @@ title: "Suil Hwang | Hanyang University"
 ---
 
 <section aria-labelledby="about-me">
-<h2 id="about-me">About Me</h2>
+<h2 id="about-me">About me</h2>
 
 <p>
   I am a PhD student in the Department of Computer Science and Engineering at
@@ -12,13 +12,13 @@ title: "Suil Hwang | Hanyang University"
   and a member of the
   <a href="https://3dglab.github.io/" target="_blank" rel="noopener noreferrer">3D Graphics Lab (3DGLab)</a>,
   advised by
-  <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof. Q Youn Hong</a>.
+  <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Q&nbsp;Youn&nbsp;Hong</a>.
 </p>
 
 <p>
   My research interests center on <strong>Computer Graphics</strong> and
   <strong>Geometry Processing</strong>. I previously received dual
-  B.S. degrees in Applied Physics and Computer Science from Hanyang University.
+  B.S. degrees in Applied Physics and Computer Science from Hanyang University ERICA.
 </p>
 </section>
 
@@ -54,7 +54,7 @@ title: "Suil Hwang | Hanyang University"
     <span class="timeline-detail">
       <strong>PhD Student in Computer Science and Engineering</strong><br />
       Hanyang University<br />
-      <span class="timeline-sub">Advisor: <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof. Q Youn Hong</a></span>
+      <span class="timeline-sub">Advisor: <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Q&nbsp;Youn&nbsp;Hong</a></span>
     </span>
   </li>
   <li class="timeline-item">

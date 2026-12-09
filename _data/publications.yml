@@ -18,6 +18,14 @@ main:
     image_width: 720
     image_height: 354
     image_alt: "Spherical primal quadrangulation and dual graph realization for a skeletal joint"
+    # Interactive figure drawn in place of the teaser: _data/figures/<figure_data>.json,
+    # exported from the SQS solver (dual and primal graphs on the unit sphere). The
+    # image above stays as the fallback without JavaScript. Yaw and pitch (degrees)
+    # are the teaser render's view, so the figure opens on the paper's pose.
+    figure_data: sqs_n6_axes
+    figure_yaw: 39
+    figure_pitch: 22
+    figure_label: "Interactive figure of a skeletal joint with six directions: the dual graph on the sphere (left) and the primal quadrangulation (right). Drag or use the arrow keys to rotate; double-click to reset."
     bibtex: |
       @article{10.1111:cgf.70634,
         journal   = {Computer Graphics Forum},
