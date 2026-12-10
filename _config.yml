@@ -77,9 +77,6 @@ enable_footnote: true
 # Google Analytics ID
 google_analytics: G-1ERFJTSCW3
 
-# Google Tag Manager container ID
-google_tag_manager: GTM-MTJTRWJP
-
 # Liquid & Sass Configuration
 liquid:
   error_mode: strict
