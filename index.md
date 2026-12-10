@@ -1,6 +1,9 @@
 ---
 layout: homepage
-title: "Suil Hwang | Hanyang University"
+# jekyll-seo-tag joins these with " | " for the social-card title. One string
+# with a "|" in it would be read as a Markdown table and lose the separator.
+title: "Suil Hwang"
+title_category: "Hanyang University"
 ---
 
 <section aria-labelledby="about-me">
@@ -30,7 +33,7 @@ title: "Suil Hwang | Hanyang University"
     <span class="timeline-date">Sep 2026</span>
     <span class="timeline-detail">
       Our paper <a href="#pub-pg2026">&ldquo;Construction of Simple Quadrangulations of the Sphere at Skeletal Joints&rdquo;</a>
-      has been accepted to <em>Computer Graphics Forum</em> (Pacific Graphics 2026, Journal Track)
+      has been accepted to <em>Pacific Graphics 2026</em> (Journal Track)
     </span>
   </li>
   <li class="timeline-item">
@@ -61,7 +64,7 @@ title: "Suil Hwang | Hanyang University"
     <span class="timeline-date">Mar 2021 – Feb 2025</span>
     <span class="timeline-detail">
       <strong>B.S. in Applied Physics &amp; Computer Science (Double Major)</strong><br />
-      Hanyang University
+      Hanyang University ERICA
     </span>
   </li>
 </ul>

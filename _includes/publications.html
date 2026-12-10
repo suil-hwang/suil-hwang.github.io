@@ -1,3 +1,9 @@
+{%- comment -%}
+  Action links in display order: each publication field and its button label.
+  Only pdf is a site path, so only it goes through relative_url.
+{%- endcomment -%}
+{%- assign link_fields = "doi,pdf,arxiv,code,page" | split: "," -%}
+{%- assign link_labels = "DOI,PDF,arXiv,Code,Project Page" | split: "," -%}
 <section aria-labelledby="publications">
   <h2 id="publications">Publications</h2>
 
@@ -18,6 +24,10 @@
           <div class="pub-media">
             {% if pub.image %}<noscript>{% include pub-picture.html pub=pub %}</noscript>{% endif %}
           </div>
+          <ul class="sqs-legend" aria-hidden="true">
+            <li class="sqs-legend-dual">Dual graph</li>
+            <li class="sqs-legend-primal">Primal graph</li>
+          </ul>
           <p class="sqs-hint" aria-hidden="true" hidden>
             <span class="sqs-hint-mouse">Click and drag to rotate</span>
             <span class="sqs-hint-touch">Drag sideways to rotate</span>
@@ -38,70 +48,27 @@
           <h3 class="pub-title">{{ pub.title | escape }}</h3>
 
           <p class="pub-authors">{{ pub.authors }}</p>
+          {%- comment -%}
+            The card names the event readers know (venue_short); the journal in
+            pub.venue stays in the structured data (profile-json-ld.html).
+          {%- endcomment %}
           <p class="pub-venue">
-            <cite>{{ pub.venue | escape }}</cite>
-            {%- if pub.venue_short %}
-            ({{ pub.venue_short | escape }}{% if pub.venue_track %}, {{ pub.venue_track | escape }}{% endif %})
-            {%- endif %}
+            <cite>{{ pub.venue_short | default: pub.venue | escape }}</cite>
+            {%- if pub.venue_track %} ({{ pub.venue_track | escape }}){% endif %}
           </p>
 
           {% if pub.doi or pub.pdf or pub.arxiv or pub.code or pub.page %}
           <div class="pub-actions">
-            {% if pub.doi %}
-            <a href="{{ pub.doi | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
-              DOI<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+            {% for field in link_fields %}
+            {%- assign url = pub[field] -%}
+            {%- if url and field == "pdf" -%}{%- assign url = url | relative_url -%}{%- endif -%}
+            {% if url %}
+            <a href="{{ url | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+              {{ link_labels[forloop.index0] }}<span class="visually-hidden"> for {{ pub.title | escape }}</span>
             </a>
             {% endif %}
-            {% if pub.pdf %}
-            <a href="{{ pub.pdf | relative_url | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
-              PDF<span class="visually-hidden"> for {{ pub.title | escape }}</span>
-            </a>
-            {% endif %}
-            {% if pub.arxiv %}
-            <a href="{{ pub.arxiv | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
-              arXiv<span class="visually-hidden"> for {{ pub.title | escape }}</span>
-            </a>
-            {% endif %}
-            {% if pub.code %}
-            <a href="{{ pub.code | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
-              Code<span class="visually-hidden"> for {{ pub.title | escape }}</span>
-            </a>
-            {% endif %}
-            {% if pub.page %}
-            <a href="{{ pub.page | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
-              Project Page<span class="visually-hidden"> for {{ pub.title | escape }}</span>
-            </a>
-            {% endif %}
+            {% endfor %}
           </div>
-          {% endif %}
-
-          {% if pub.bibtex %}
-          <details class="bibtex-disclosure">
-            <summary class="bibtex-summary">
-              {% include icon.html name="chevron" %}
-              <span>BibTeX</span>
-            </summary>
-            <div class="bibtex-box">
-              <div class="bibtex-toolbar">
-                <span class="bibtex-label">BibTeX</span>
-                <span class="copy-control">
-                  <button
-                    type="button"
-                    class="copy-button"
-                    command="--copy"
-                    commandfor="bib-{{ pub.id | escape }}"
-                    aria-label="Copy BibTeX for {{ pub.title | escape }}"
-                  >
-                    <span class="copy-icon-default">{% include icon.html name="copy" %}</span>
-                    <span class="copy-icon-done">{% include icon.html name="check" %}</span>
-                    <span class="copy-label">Copy</span>
-                  </button>
-                  <span class="copy-tip" role="status"></span>
-                </span>
-              </div>
-              <pre role="region" aria-label="BibTeX citation for {{ pub.title | escape }}" tabindex="0"><code id="bib-{{ pub.id | escape }}">{{ pub.bibtex | strip | escape }}</code></pre>
-            </div>
-          </details>
           {% endif %}
         </div>
       </article>

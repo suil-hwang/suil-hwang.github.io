@@ -53,11 +53,11 @@
 
   .pub-title {
     margin-block: 0 0.5rem;
-    font-family: var(--font-display);
+    font-family: var(--font-text);
     font-size: var(--text-title);
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.005em;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.011em;
     color: var(--color-strong);
   }
 
@@ -115,90 +115,6 @@
     transform: scale(0.98);
   }
 
-  .bibtex-disclosure {
-    margin-block-start: 0.5rem;
-  }
-
-  .bibtex-summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    list-style: none;
-    cursor: pointer;
-    min-block-size: 2rem;
-    font-size: var(--text-ui);
-    font-weight: 500;
-    color: var(--color-text-muted);
-    user-select: none;
-    transition: color var(--duration-fast) var(--ease-out);
-  }
-
-  .bibtex-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .bibtex-summary .chevron-icon {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
-
-  .bibtex-disclosure[open] > .bibtex-summary .chevron-icon {
-    transform: rotate(90deg);
-  }
-
-  .bibtex-summary:hover,
-  .bibtex-summary:focus-visible {
-    color: var(--color-strong);
-  }
-
-  @supports (interpolate-size: allow-keywords) {
-    .bibtex-disclosure::details-content {
-      interpolate-size: allow-keywords;
-      overflow: clip;
-      contain: layout;
-    }
-
-    .bibtex-disclosure:not([open])::details-content {
-      block-size: 0;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .bibtex-disclosure::details-content {
-        transition:
-          block-size var(--duration-base) var(--ease-out),
-          content-visibility var(--duration-base) var(--ease-out) allow-discrete;
-      }
-    }
-  }
-
-  .bibtex-box {
-    margin-block-start: 0.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-code-bg);
-    overflow: hidden;
-  }
-
-  .bibtex-box pre {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .bibtex-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border-block-end: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-  }
-
-  .bibtex-label {
-    font-size: var(--text-meta);
-    color: var(--color-text-muted);
-  }
-
   .copy-control {
     position: relative;
     display: inline-flex;
@@ -209,30 +125,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
     min-inline-size: 1.75rem;
     min-block-size: 1.75rem;
-    padding: 0.25rem 0.5rem;
-    border: 1px solid var(--color-btn-border);
+    padding: 0.25rem;
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    background-color: var(--color-bg);
-    color: var(--color-strong);
+    background-color: transparent;
+    color: var(--color-text-muted);
     font-family: inherit;
     font-size: var(--text-meta);
-    font-weight: 500;
     cursor: pointer;
     transition:
       color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
-  }
-
-  .copy-button--compact {
-    padding: 0.25rem;
-    border-color: transparent;
-    background-color: transparent;
-    color: var(--color-text-muted);
   }
 
   .copy-button:hover,
@@ -285,13 +192,6 @@
     transition: opacity var(--duration-fast) var(--ease-out);
   }
 
-  .bibtex-toolbar .copy-tip {
-    inset-block-end: auto;
-    inset-block-start: 50%;
-    inset-inline-end: calc(100% + 0.5rem);
-    transform: translateY(-50%);
-  }
-
   .copy-button[data-copied] + .copy-tip,
   .copy-button[data-failed] + .copy-tip {
     opacity: 1;
@@ -300,8 +200,7 @@
 
 @media (pointer: coarse) {
   @layer components {
-    .pub-btn,
-    .bibtex-summary {
+    .pub-btn {
       min-block-size: 2.75rem;
     }
 

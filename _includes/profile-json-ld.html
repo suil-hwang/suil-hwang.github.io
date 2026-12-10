@@ -1,0 +1,59 @@
+{%- comment -%}
+  ProfilePage structured data for the homepage. jekyll-seo-tag emits its own
+  WebSite block; this one adds affiliation, lab, topics and publications.
+  Every value goes through jsonify and escapes "</" so it cannot close the
+  script element early.
+{%- endcomment -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": {{ site.title | jsonify | replace: '</', '<\/' }},
+      "jobTitle": {{ site.position | jsonify | replace: '</', '<\/' }},
+      "url": {{ site.url | jsonify | replace: '</', '<\/' }},
+      "email": {{ site.email | prepend: "mailto:" | jsonify | replace: '</', '<\/' }},
+      "image": {{ '/assets/img/og-image.png' | absolute_url | jsonify | replace: '</', '<\/' }},
+      "affiliation": {
+        "@type": "Organization",
+        "name": {{ site.affiliation | jsonify | replace: '</', '<\/' }},
+        "url": {{ site.affiliation_link | jsonify | replace: '</', '<\/' }}
+      },
+      "memberOf": {
+        "@type": "ResearchOrganization",
+        "name": {{ site.lab_name | jsonify | replace: '</', '<\/' }},
+        "url": {{ site.lab_link | jsonify | replace: '</', '<\/' }}
+      },
+      "knowsAbout": [
+        "Computer Graphics",
+        "Geometry Processing"
+      ],
+      "sameAs": {{ site.social.links | jsonify | replace: '</', '<\/' }}
+    },
+    "hasPart": [
+      {%- for pub in site.data.publications.main -%}
+      {
+        "@type": "ScholarlyArticle",
+        "headline": {{ pub.title | jsonify | replace: '</', '<\/' }},
+        "datePublished": {{ pub.year | append: "" | jsonify | replace: '</', '<\/' }},
+        "author": [
+          {%- for author_name in pub.authors_plain -%}
+          {
+            "@type": "Person",
+            "name": {{ author_name | jsonify | replace: '</', '<\/' }}
+          }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "isPartOf": {
+          "@type": {{ pub.venue_type | default: "Periodical" | jsonify | replace: '</', '<\/' }},
+          "name": {{ pub.venue | jsonify | replace: '</', '<\/' }}
+        }
+        {%- if pub.doi -%},
+        "sameAs": {{ pub.doi | jsonify | replace: '</', '<\/' }}
+        {%- endif %}
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>

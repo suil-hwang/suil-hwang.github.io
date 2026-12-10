@@ -26,13 +26,3 @@ main:
     figure_yaw: 39
     figure_pitch: 22
     figure_label: "Interactive figure of a skeletal joint with six directions: the dual graph on the sphere (left) and the primal quadrangulation (right). Drag or use the arrow keys to rotate; double-click to reset."
-    bibtex: |
-      @article{10.1111:cgf.70634,
-        journal   = {Computer Graphics Forum},
-        title     = {{Construction of Simple Quadrangulations of the Sphere at Skeletal Joints}},
-        author    = {Hwang, Suil and Hong, Q Youn},
-        year      = {2026},
-        publisher = {The Eurographics Association and John Wiley \& Sons Ltd.},
-        ISSN      = {1467-8659},
-        DOI       = {10.1111/cgf.70634}
-      }

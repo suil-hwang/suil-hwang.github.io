@@ -6,14 +6,14 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
-    <title>{{ page.title | default: site.title | escape }}</title>
+    <title>{{ page.title | default: site.title | escape }}{% if page.title_category %} | {{ page.title_category | escape }}{% endif %}</title>
     {% seo title=false %}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400..600&family=Newsreader:opsz,wght@6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400..600&display=swap"
     />
 
     <link
@@ -38,59 +38,7 @@
       href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_version }}"
     />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "mainEntity": {
-          "@type": "Person",
-          "name": {{ site.title | jsonify | replace: '</', '<\/' }},
-          "jobTitle": {{ site.position | jsonify | replace: '</', '<\/' }},
-          "url": {{ site.url | jsonify | replace: '</', '<\/' }},
-          "email": {{ site.email | prepend: "mailto:" | jsonify | replace: '</', '<\/' }},
-          "image": {{ '/assets/img/og-image.png' | absolute_url | jsonify | replace: '</', '<\/' }},
-          "affiliation": {
-            "@type": "Organization",
-            "name": {{ site.affiliation | jsonify | replace: '</', '<\/' }},
-            "url": {{ site.affiliation_link | jsonify | replace: '</', '<\/' }}
-          },
-          "memberOf": {
-            "@type": "ResearchOrganization",
-            "name": {{ site.lab_name | jsonify | replace: '</', '<\/' }},
-            "url": {{ site.lab_link | jsonify | replace: '</', '<\/' }}
-          },
-          "knowsAbout": [
-            "Computer Graphics",
-            "Geometry Processing"
-          ],
-          "sameAs": {{ site.social.links | jsonify | replace: '</', '<\/' }}
-        },
-        "hasPart": [
-          {%- for pub in site.data.publications.main -%}
-          {
-            "@type": "ScholarlyArticle",
-            "headline": {{ pub.title | jsonify | replace: '</', '<\/' }},
-            "datePublished": {{ pub.year | append: "" | jsonify | replace: '</', '<\/' }},
-            "author": [
-              {%- for author_name in pub.authors_plain -%}
-              {
-                "@type": "Person",
-                "name": {{ author_name | jsonify | replace: '</', '<\/' }}
-              }{% unless forloop.last %},{% endunless %}
-              {%- endfor -%}
-            ],
-            "isPartOf": {
-              "@type": {{ pub.venue_type | default: "Periodical" | jsonify | replace: '</', '<\/' }},
-              "name": {{ pub.venue | jsonify | replace: '</', '<\/' }}
-            }
-            {%- if pub.doi -%},
-            "sameAs": {{ pub.doi | jsonify | replace: '</', '<\/' }}
-            {%- endif %}
-          }{% unless forloop.last %},{% endunless %}
-          {%- endfor -%}
-        ]
-      }
-    </script>
+    {% include profile-json-ld.html %}
   </head>
 
   <body>
@@ -139,10 +87,10 @@
           {% if site.email %}
           <div class="contact">
             <span id="contact-email" class="email-text">{{ site.email | escape }}</span>
-            <span class="copy-control copy-control--inline">
+            <span class="copy-control">
               <button
                 type="button"
-                class="copy-button copy-button--compact"
+                class="copy-button"
                 command="--copy"
                 commandfor="contact-email"
                 aria-label="Copy email address"
@@ -158,78 +106,19 @@
 
         <nav class="social-nav" aria-label="Profile links">
           <ul class="social-list" role="list">
-            {% if site.google_scholar %}
+            {% for link in site.profile_links %}
             <li>
               <a
-                href="{{ site.google_scholar | escape }}"
+                href="{{ link.url | relative_url | escape }}"
                 target="_blank"
-                rel="me noopener noreferrer"
+                rel="{% if link.rel %}{{ link.rel | escape }} {% endif %}noopener noreferrer"
+                title="{{ link.label | escape }}"
               >
-                {% include icon.html name="scholar" %}
-                <span>Scholar</span>
+                {% include icon.html name=link.icon %}
+                <span class="visually-hidden">{{ link.label | escape }}</span>
               </a>
             </li>
-            {% endif %}
-            {% if site.cv_link %}
-            <li>
-              <a
-                href="{{ site.cv_link | relative_url | escape }}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {% include icon.html name="cv" %}
-                <span>CV</span>
-              </a>
-            </li>
-            {% endif %}
-            {% if site.github_link %}
-            <li>
-              <a
-                href="{{ site.github_link | escape }}"
-                target="_blank"
-                rel="me noopener noreferrer"
-              >
-                {% include icon.html name="github" %}
-                <span>GitHub</span>
-              </a>
-            </li>
-            {% endif %}
-            {% if site.linkedin %}
-            <li>
-              <a
-                href="{{ site.linkedin | escape }}"
-                target="_blank"
-                rel="me noopener noreferrer"
-              >
-                {% include icon.html name="linkedin" %}
-                <span>LinkedIn</span>
-              </a>
-            </li>
-            {% endif %}
-            {% if site.twitter.username %}
-            <li>
-              <a
-                href="https://x.com/{{ site.twitter.username | escape }}"
-                target="_blank"
-                rel="me noopener noreferrer"
-              >
-                {% include icon.html name="x" %}
-                <span>X</span>
-              </a>
-            </li>
-            {% endif %}
-            {% if site.orcid %}
-            <li>
-              <a
-                href="{{ site.orcid | escape }}"
-                target="_blank"
-                rel="me noopener noreferrer"
-              >
-                {% include icon.html name="orcid" %}
-                <span>ORCID</span>
-              </a>
-            </li>
-            {% endif %}
+            {% endfor %}
           </ul>
         </nav>
       </header>

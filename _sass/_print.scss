@@ -28,7 +28,9 @@
       display: flex;
       align-items: center;
       gap: 1.25rem;
+      padding-inline-start: 0;
       padding-block-end: 0.75rem;
+      margin-inline-start: 0;
       margin-block-end: 1.25rem;
       border-block-end: 1px solid #000000;
     }
@@ -46,7 +48,6 @@
     .social-nav,
     .skip-link,
     .copy-control,
-    .bibtex-disclosure,
     .site-footer {
       display: none !important;
     }

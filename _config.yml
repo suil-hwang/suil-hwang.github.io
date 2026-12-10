@@ -17,11 +17,32 @@ author:
   name: Suil Hwang
   twitter: suil_hwang
 
-# Profile & Social Links
-google_scholar: https://scholar.google.com/citations?user=6nFk04UAAAAJ&hl=en
-cv_link: assets/files/Suil_Hwang_CV.pdf
-github_link: https://github.com/suil-hwang
-linkedin: https://www.linkedin.com/in/suilhwang
+# Profile links, shown in this order as icon-only links in the sidebar. icon is
+# a name from _includes/icon.html (scholar, cv, github, linkedin, x, orcid).
+# rel "me" marks a profile of the same person; site-relative urls are fine.
+# Keep social.links and twitter.username below in step: jekyll-seo-tag reads them.
+profile_links:
+  - label: Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=6nFk04UAAAAJ&hl=en
+    rel: me
+  - label: CV
+    icon: cv
+    url: assets/files/Suil_Hwang_CV.pdf
+  - label: GitHub
+    icon: github
+    url: https://github.com/suil-hwang
+    rel: me
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/suilhwang
+    rel: me
+  - label: X
+    icon: x
+    url: https://x.com/suil_hwang
+    rel: me
+
+# Search engines and social cards (jekyll-seo-tag)
 twitter:
   username: suil_hwang
   card: summary

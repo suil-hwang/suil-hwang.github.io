@@ -37,6 +37,53 @@
     outline-offset: 2px;
   }
 
+  /* Names the graph on each sphere, under that sphere: the two columns are
+     the canvas halves, whose centres are the sphere centres. The canvas
+     label already says this, so the legend is hidden from screen readers. */
+  .sqs-legend {
+    display: grid;
+    /* minmax(0, …) keeps the halves equal even when a label is wider than its
+       half, so each label stays centred under its sphere. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  .sqs-legend li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125rem;
+    white-space: nowrap;
+  }
+
+  .sqs-legend li::before {
+    content: "";
+    flex: none;
+    inline-size: 0.75rem;
+    block-size: 0.1875rem;
+    border-radius: 0.125rem;
+    background-color: var(--legend-swatch);
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  .sqs-legend-dual {
+    --legend-swatch: var(--fig-dual);
+  }
+
+  .sqs-legend-primal {
+    --legend-swatch: var(--fig-primal);
+  }
+
+  .sqs-legend + .sqs-hint {
+    margin-block-start: 0.125rem;
+  }
+
   .sqs-hint {
     margin: 0.5rem 0 0;
     font-size: var(--text-meta);
@@ -66,6 +113,11 @@
   @layer print {
     .sqs-hint {
       display: none !important;
+    }
+
+    /* The print thumbnail is 1.8in wide: smaller labels fit their halves. */
+    .sqs-legend {
+      font-size: 8pt;
     }
   }
 }
