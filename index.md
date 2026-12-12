@@ -4,6 +4,7 @@ layout: homepage
 # with a "|" in it would be read as a Markdown table and lose the separator.
 title: "Suil Hwang"
 title_category: "Hanyang University"
+news_publication: pub-pg2026
 ---
 
 <section aria-labelledby="about-me">
@@ -11,9 +12,9 @@ title_category: "Hanyang University"
 
 <p>
   I am a PhD student in the Department of Computer Science and Engineering at
-  <a href="https://www.hanyang.ac.kr/web/eng" target="_blank" rel="noopener noreferrer">Hanyang University</a>
+  <a href="{{ site.affiliation_link | escape }}" target="_blank" rel="noopener noreferrer">{{ site.affiliation | escape }}</a>
   and a member of the
-  <a href="https://3dglab.github.io/" target="_blank" rel="noopener noreferrer">3D Graphics Lab (3DGLab)</a>,
+  <a href="{{ site.lab_link | escape }}" target="_blank" rel="noopener noreferrer">{{ site.lab_name | escape }}</a>,
   advised by
   <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Q&nbsp;Youn&nbsp;Hong</a>.
 </p>
@@ -28,18 +29,19 @@ title_category: "Hanyang University"
 <section aria-labelledby="news">
 <h2 id="news">News</h2>
 
+{% assign news_pub = site.data.publications.main | where: "id", page.news_publication | first %}
 <ul class="timeline-list" role="list">
   <li class="timeline-item">
     <span class="timeline-date">Sep 2026</span>
     <span class="timeline-detail">
-      Our paper <a href="#pub-pg2026">&ldquo;Construction of Simple Quadrangulations of the Sphere at Skeletal Joints&rdquo;</a>
-      has been accepted to <em>Pacific Graphics 2026</em> (Journal Track)
+      Our paper <a href="#{{ page.news_publication | escape }}">&ldquo;{{ news_pub.title | escape }}&rdquo;</a>
+      has been accepted to <em>{{ news_pub.venue_short | default: news_pub.venue | escape }}</em>{% if news_pub.venue_track %} ({{ news_pub.venue_track | escape }}){% endif %}
     </span>
   </li>
   <li class="timeline-item">
     <span class="timeline-date">Mar 2025</span>
     <span class="timeline-detail">
-      Joined the <a href="https://3dglab.github.io/" target="_blank" rel="noopener noreferrer">3D Graphics Lab (3DGLab)</a>
+      Joined the <a href="{{ site.lab_link | escape }}" target="_blank" rel="noopener noreferrer">{{ site.lab_name | escape }}</a>
       at Hanyang University
     </span>
   </li>

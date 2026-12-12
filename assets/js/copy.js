@@ -14,10 +14,12 @@ function legacyCopy(text) {
   const field = Object.assign(document.createElement('textarea'), { value: text });
   field.setAttribute('readonly', '');
   field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
-  document.body.append(field);
-  field.select();
   try {
+    document.body.append(field);
+    field.select();
     return document.execCommand('copy');
+  } catch {
+    return false;
   } finally {
     field.remove();
     previousFocus?.focus({ preventScroll: true });
@@ -80,16 +82,16 @@ async function copy(button, target) {
   ).trim();
   if (!text) return;
 
+  let copied = false;
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
-    } else if (!legacyCopy(text)) {
-      throw new Error('Copy failed');
+      copied = true;
     }
-    report(button, true);
   } catch {
-    report(button, legacyCopy(text));
+    // A browser may expose the Clipboard API but deny this write.
   }
+  report(button, copied || legacyCopy(text));
 }
 
 const supportsInvokerCommands =
@@ -120,4 +122,8 @@ if (supportsInvokerCommands) {
     const target = targetId ? document.getElementById(targetId) : null;
     if (target instanceof HTMLElement) copy(button, target);
   });
+}
+
+for (const control of document.querySelectorAll('.copy-control[hidden]')) {
+  control.hidden = false;
 }

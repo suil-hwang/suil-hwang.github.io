@@ -1,10 +1,18 @@
+links:
+  - { field: doi, label: DOI }
+  - { field: pdf, label: PDF }
+  - { field: arxiv, label: arXiv }
+  - { field: code, label: Code }
+  - { field: page, label: Project Page }
+
 main:
   - id: pub-pg2026
     title: "Construction of Simple Quadrangulations of the Sphere at Skeletal Joints"
-    authors: '<strong>Suil Hwang</strong>, <a href="https://3dglab.github.io/people/professor/" target="_blank" rel="noopener noreferrer">Q Youn Hong</a>'
-    authors_plain:
-      - Suil Hwang
-      - Q Youn Hong
+    authors:
+      - name: Suil Hwang
+        highlight: true
+      - name: Q Youn Hong
+        url: https://3dglab.github.io/people/professor/
     venue_short: Pacific Graphics 2026
     venue_track: Journal Track
     venue: "Computer Graphics Forum"
@@ -20,9 +28,9 @@ main:
     image_alt: "Spherical primal quadrangulation and dual graph realization for a skeletal joint"
     # Interactive figure drawn in place of the teaser: _data/figures/<figure_data>.json,
     # exported from the SQS solver (dual and primal graphs on the unit sphere). The
-    # image above stays as the fallback without JavaScript. Yaw and pitch (degrees)
+    # image above stays visible until the first draw. Yaw and pitch (degrees)
     # are the teaser render's view, so the figure opens on the paper's pose.
     figure_data: sqs_n6_axes
     figure_yaw: 39
     figure_pitch: 22
-    figure_label: "Interactive figure of a skeletal joint with six directions: the dual graph on the sphere (left) and the primal quadrangulation (right). Drag or use the arrow keys to rotate; double-click to reset."
+    figure_label: "Interactive figure of a skeletal joint with six directions: the dual graph on the sphere (left) and the primal quadrangulation (right). Drag or use the arrow keys to rotate. Double-click or press Home or Escape to reset."

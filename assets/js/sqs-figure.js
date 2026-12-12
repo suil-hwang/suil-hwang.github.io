@@ -52,6 +52,67 @@ function sampleArc(a, b) {
   return out;
 }
 
+// Keep the sampled geometry and its screen-space buffers for the life of the panel.
+function graphPanel({ vertices, edges }, edgeToken, vertexToken) {
+  if (!Array.isArray(vertices) || !vertices.length || !Array.isArray(edges) || !edges.length) {
+    throw new Error('Missing SQS graph vertices or edges');
+  }
+  for (const point of vertices) {
+    if (
+      !Array.isArray(point) ||
+      point.length !== 3 ||
+      !point.every(Number.isFinite) ||
+      Math.abs(Math.hypot(...point) - 1) > 1e-3
+    ) {
+      throw new Error('Expected an SQS vertex on the unit sphere');
+    }
+  }
+  const arcs = edges.map(([i, j]) => {
+    if (!Number.isInteger(i) || !Number.isInteger(j) || !vertices[i] || !vertices[j] || i === j) {
+      throw new Error('Invalid SQS edge endpoints');
+    }
+    return sampleArc(vertices[i], vertices[j]);
+  });
+  return {
+    vertices: new Float64Array(vertices.flat()),
+    arcs,
+    screenVertices: new Float64Array(vertices.length * 3),
+    screenArcs: arcs.map((arc) => new Float64Array(arc.length)),
+    edgeToken,
+    vertexToken,
+  };
+}
+
+// Screen right r, screen up u and toward-camera c form a right-handed basis (z up).
+function cameraBasis({ yaw, pitch }) {
+  const cosY = Math.cos(yaw);
+  const sinY = Math.sin(yaw);
+  const cosP = Math.cos(pitch);
+  const sinP = Math.sin(pitch);
+  return {
+    r: [-sinY, cosY, 0],
+    u: [-sinP * cosY, -sinP * sinY, cosP],
+    c: [cosP * cosY, cosP * sinY, sinP],
+  };
+}
+
+function projectPanel(panel, { r, u, c }, cx, cy, radius) {
+  function project(points, out) {
+    for (let i = 0; i < points.length; i += 3) {
+      const x = points[i];
+      const y = points[i + 1];
+      const z = points[i + 2];
+      const depth = x * c[0] + y * c[1] + z * c[2];
+      const scale = (radius * LENS) / (CAMERA_DISTANCE - depth);
+      out[i] = cx + scale * (x * r[0] + y * r[1] + z * r[2]);
+      out[i + 1] = cy - scale * (x * u[0] + y * u[1] + z * u[2]);
+      out[i + 2] = depth;
+    }
+  }
+  project(panel.vertices, panel.screenVertices);
+  panel.arcs.forEach((arc, i) => project(arc, panel.screenArcs[i]));
+}
+
 const parseRgb = (value) => (value.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
 const rgba = ([r, g, b], alpha = 1) => `rgba(${r}, ${g}, ${b}, ${alpha})`;
 const mix = (color, other, t) => color.map((v, i) => Math.round(v + (other[i] - v) * t));
@@ -63,12 +124,7 @@ function setupFigure(figure) {
   const box = figure.querySelector('.pub-media');
   if (!dataNode || !box) return;
 
-  let data;
-  try {
-    data = JSON.parse(dataNode.textContent);
-  } catch {
-    return;
-  }
+  const data = JSON.parse(dataNode.textContent);
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -78,12 +134,6 @@ function setupFigure(figure) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', figure.dataset.sqsLabel ?? '');
 
-  const graphPanel = (graph, edgeToken, vertexToken) => ({
-    vertices: graph.vertices,
-    arcs: graph.edges.map(([i, j]) => sampleArc(graph.vertices[i], graph.vertices[j])),
-    edgeToken,
-    vertexToken,
-  });
   const panels = [
     graphPanel(data.dual, '--fig-dual', '--fig-dual-vertex'),
     graphPanel(data.primal, '--fig-primal', '--fig-primal-vertex'),
@@ -93,13 +143,17 @@ function setupFigure(figure) {
     yaw: toRadians(Number(figure.dataset.sqsYaw ?? 40)),
     pitch: toRadians(Number(figure.dataset.sqsPitch ?? 20)),
   };
+  if (!Number.isFinite(rest.yaw) || !Number.isFinite(rest.pitch)) {
+    throw new Error('Invalid SQS camera angles');
+  }
   const view = { ...rest };
-  const target = { ...rest };
 
   // Resolved colours: custom properties are read through a probe's computed colour.
   const colors = {};
   const probe = document.createElement('span');
   probe.hidden = true;
+  // Keep the diagram's colours consistent with the legend in forced-colors mode.
+  probe.style.forcedColorAdjust = 'none';
   figure.append(probe);
   for (const token of ['--fig-sphere', '--fig-dual', '--fig-dual-vertex', '--fig-primal', '--fig-primal-vertex']) {
     probe.style.color = `var(${token})`;
@@ -135,8 +189,11 @@ function setupFigure(figure) {
 
   function drawVertices(projected, front, color, radius) {
     const rim = rgba(mix(color, BLACK, 0.35), 0.9);
-    for (const [x, y, depth] of projected) {
+    for (let i = 0; i < projected.length; i += 3) {
+      const depth = projected[i + 2];
       if ((depth >= HORIZON) !== front) continue;
+      const x = projected[i];
+      const y = projected[i + 1];
       // Perspective size: full radius at the nearest point of the sphere.
       const r = (radius * (CAMERA_DISTANCE - 1)) / (CAMERA_DISTANCE - depth);
       ctx.beginPath();
@@ -176,17 +233,7 @@ function setupFigure(figure) {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Camera on the sphere of radius CAMERA_DISTANCE at azimuth yaw and
-    // elevation pitch, z up. Screen right r, screen up u and toward-camera c
-    // form a right-handed basis.
-    const cosY = Math.cos(view.yaw);
-    const sinY = Math.sin(view.yaw);
-    const cosP = Math.cos(view.pitch);
-    const sinP = Math.sin(view.pitch);
-    const r = [-sinY, cosY, 0];
-    const u = [-sinP * cosY, -sinP * sinY, cosP];
-    const c = [cosP * cosY, cosP * sinY, sinP];
-
+    const camera = cameraBasis(view);
     const radius = sphereRadius();
     const frontWidth = Math.max(1.25, radius * 0.028);
     const vertexRadius = Math.max(1.75, radius * 0.034);
@@ -194,39 +241,57 @@ function setupFigure(figure) {
     panels.forEach((panel, index) => {
       const cx = (width * (2 * index + 1)) / 4;
       const cy = height / 2;
-      const project = (x, y, z) => {
-        const depth = x * c[0] + y * c[1] + z * c[2];
-        const scale = (radius * LENS) / (CAMERA_DISTANCE - depth);
-        return [
-          cx + scale * (x * r[0] + y * r[1] + z * r[2]),
-          cy - scale * (x * u[0] + y * u[1] + z * u[2]),
-          depth,
-        ];
-      };
-      const arcs = panel.arcs.map((arc) => {
-        const out = new Float64Array(arc.length);
-        for (let i = 0; i < arc.length; i += 3) {
-          const [x, y, depth] = project(arc[i], arc[i + 1], arc[i + 2]);
-          out[i] = x;
-          out[i + 1] = y;
-          out[i + 2] = depth;
-        }
-        return out;
-      });
-      const vertices = panel.vertices.map(([x, y, z]) => project(x, y, z));
+      projectPanel(panel, camera, cx, cy, radius);
       const edgeColor = rgba(colors[panel.edgeToken]);
       const vertexColor = colors[panel.vertexToken];
 
       fillSphere(cx, cy, radius, 1);
-      strokeArcs(arcs, false, edgeColor, frontWidth * 0.6);
-      drawVertices(vertices, false, vertexColor, vertexRadius);
+      strokeArcs(panel.screenArcs, false, edgeColor, frontWidth * 0.6);
+      drawVertices(panel.screenVertices, false, vertexColor, vertexRadius);
       fillSphere(cx, cy, radius, BACK_VEIL);
-      strokeArcs(arcs, true, edgeColor, frontWidth);
-      drawVertices(vertices, true, vertexColor, vertexRadius);
+      strokeArcs(panel.screenArcs, true, edgeColor, frontWidth);
+      drawVertices(panel.screenVertices, true, vertexColor, vertexRadius);
     });
   }
 
+  function resize() {
+    if (!width || !height) return;
+    dpr = printing ? PRINT_DPR : Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    if (!canvas.width || !canvas.height || ctx.isContextLost?.()) return;
+    try {
+      draw();
+    } catch (error) {
+      console.warn('Could not draw SQS figure', error);
+      return;
+    }
+    if (canvas.parentNode) return;
+    box.replaceChildren(canvas);
+    const hint = figure.querySelector('.sqs-hint');
+    if (hint) hint.hidden = false;
+  }
+
+  bindControls(canvas, rest, view, sphereRadius, draw);
+  // Size the detached canvas from the box so the teaser survives a failed first draw.
+  new ResizeObserver(([entry]) => {
+    width = entry.contentRect.width;
+    height = entry.contentRect.height;
+    resize();
+  }).observe(box);
+  window.addEventListener('beforeprint', () => {
+    printing = true;
+    resize();
+  });
+  window.addEventListener('afterprint', () => {
+    printing = false;
+    resize();
+  });
+}
+
+function bindControls(canvas, rest, view, sphereRadius, draw) {
   // Exponential follow toward the target view; frames run only while moving.
+  const target = { ...rest };
   let frame = 0;
   let lastTime = 0;
   let timeConstant = FOLLOW_MS;
@@ -254,7 +319,7 @@ function setupFigure(figure) {
     target.yaw = wrapAngle(yaw);
     target.pitch = clampPitch(pitch);
     timeConstant = ms;
-    if (reduceMotion.matches && ms >= RETURN_MS) {
+    if (reduceMotion.matches) {
       cancelAnimationFrame(frame);
       frame = 0;
       lastTime = 0;
@@ -281,7 +346,9 @@ function setupFigure(figure) {
   });
   canvas.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.id) return;
-    const perPixel = (CAMERA_DISTANCE - 1) / (sphereRadius() * LENS);
+    const radius = sphereRadius();
+    if (!radius) return;
+    const perPixel = (CAMERA_DISTANCE - 1) / (radius * LENS);
     const yaw = drag.yaw - (event.clientX - drag.x) * perPixel;
     const pitch = drag.touch ? drag.pitch : drag.pitch + (event.clientY - drag.y) * perPixel;
     turnTo(yaw, pitch, FOLLOW_MS);
@@ -312,30 +379,12 @@ function setupFigure(figure) {
       turnTo(rest.yaw, rest.pitch, RETURN_MS);
     }
   });
-
-  function resize() {
-    dpr = printing ? PRINT_DPR : Math.min(window.devicePixelRatio || 1, 3);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    draw();
-  }
-  new ResizeObserver(([entry]) => {
-    width = entry.contentRect.width;
-    height = entry.contentRect.height;
-    resize();
-  }).observe(canvas);
-  window.addEventListener('beforeprint', () => {
-    printing = true;
-    resize();
-  });
-  window.addEventListener('afterprint', () => {
-    printing = false;
-    resize();
-  });
-
-  box.append(canvas);
-  const hint = figure.querySelector('.sqs-hint');
-  if (hint) hint.hidden = false;
 }
 
-document.querySelectorAll('[data-sqs-figure]').forEach(setupFigure);
+for (const figure of document.querySelectorAll('[data-sqs-figure]')) {
+  try {
+    setupFigure(figure);
+  } catch (error) {
+    console.warn('Keeping static SQS teaser', error);
+  }
+}

@@ -1,9 +1,3 @@
-{%- comment -%}
-  Action links in display order: each publication field and its button label.
-  Only pdf is a site path, so only it goes through relative_url.
-{%- endcomment -%}
-{%- assign link_fields = "doi,pdf,arxiv,code,page" | split: "," -%}
-{%- assign link_labels = "DOI,PDF,arXiv,Code,Project Page" | split: "," -%}
 <section aria-labelledby="publications">
   <h2 id="publications">Publications</h2>
 
@@ -12,18 +6,25 @@
     <li class="pub-item" id="{{ pub.id | escape }}">
       {%- assign figure_data = nil -%}
       {%- if pub.figure_data -%}{%- assign figure_data = site.data.figures[pub.figure_data] -%}{%- endif -%}
+      {%- capture picture -%}
+        {%- if pub.image -%}
+          {%- if forloop.index > 2 -%}
+            {% include pub-picture.html pub=pub lazy=true %}
+          {%- else -%}
+            {% include pub-picture.html pub=pub %}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endcapture -%}
       <article class="pub-card">
         {% if figure_data %}
         <div
           class="sqs-figure"
           data-sqs-figure
-          data-sqs-yaw="{{ pub.figure_yaw | default: 40 }}"
-          data-sqs-pitch="{{ pub.figure_pitch | default: 20 }}"
-          data-sqs-label="{{ pub.figure_label | default: pub.image_alt | escape }}"
+          data-sqs-yaw="{{ pub.figure_yaw | default: 40 | escape }}"
+          data-sqs-pitch="{{ pub.figure_pitch | default: 20 | escape }}"
+          data-sqs-label="{{ pub.figure_label | default: pub.image_alt | default: pub.title | escape }}"
         >
-          <div class="pub-media">
-            {% if pub.image %}<noscript>{% include pub-picture.html pub=pub %}</noscript>{% endif %}
-          </div>
+          <div class="pub-media">{{ picture }}</div>
           <ul class="sqs-legend" aria-hidden="true">
             <li class="sqs-legend-dual">Dual graph</li>
             <li class="sqs-legend-primal">Primal graph</li>
@@ -35,19 +36,26 @@
           <script type="application/json" class="sqs-data">{{ figure_data | jsonify | replace: '</', '<\/' }}</script>
         </div>
         {% elsif pub.image %}
-        <div class="pub-media">
-          {% if forloop.index > 2 %}
-          {% include pub-picture.html pub=pub lazy=true %}
-          {% else %}
-          {% include pub-picture.html pub=pub %}
-          {% endif %}
-        </div>
+        <div class="pub-media">{{ picture }}</div>
         {% endif %}
 
         <div class="pub-body">
           <h3 class="pub-title">{{ pub.title | escape }}</h3>
 
-          <p class="pub-authors">{{ pub.authors }}</p>
+          <p class="pub-authors">
+            {%- for author in pub.authors -%}
+              {%- unless forloop.first -%}, {% endunless -%}
+              {%- assign author_name = author.name | escape -%}
+              {%- if author.highlight -%}
+                {%- capture author_name -%}<strong>{{ author_name }}</strong>{%- endcapture -%}
+              {%- endif -%}
+              {%- if author.url -%}
+                <a href="{{ author.url | escape }}" target="_blank" rel="noopener noreferrer">{{ author_name }}</a>
+              {%- else -%}
+                {{ author_name }}
+              {%- endif -%}
+            {%- endfor -%}
+          </p>
           {%- comment -%}
             The card names the event readers know (venue_short); the journal in
             pub.venue stays in the structured data (profile-json-ld.html).
@@ -57,19 +65,18 @@
             {%- if pub.venue_track %} ({{ pub.venue_track | escape }}){% endif %}
           </p>
 
-          {% if pub.doi or pub.pdf or pub.arxiv or pub.code or pub.page %}
-          <div class="pub-actions">
-            {% for field in link_fields %}
-            {%- assign url = pub[field] -%}
-            {%- if url and field == "pdf" -%}{%- assign url = url | relative_url -%}{%- endif -%}
-            {% if url %}
-            <a href="{{ url | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
-              {{ link_labels[forloop.index0] }}<span class="visually-hidden"> for {{ pub.title | escape }}</span>
-            </a>
-            {% endif %}
-            {% endfor %}
-          </div>
-          {% endif %}
+          {%- capture actions -%}
+            {%- for link in site.data.publications.links -%}
+              {%- assign url = pub[link.field] -%}
+              {%- if url and url != empty -%}
+                {%- if link.field == "pdf" -%}{%- assign url = url | relative_url -%}{%- endif -%}
+                <a href="{{ url | escape }}" class="pub-btn" target="_blank" rel="noopener noreferrer">
+                  {{ link.label | escape }}<span class="visually-hidden"> for {{ pub.title | escape }}</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {% if actions != empty %}<div class="pub-actions">{{ actions }}</div>{% endif %}
         </div>
       </article>
     </li>

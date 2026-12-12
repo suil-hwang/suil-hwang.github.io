@@ -38,10 +38,10 @@
         "headline": {{ pub.title | jsonify | replace: '</', '<\/' }},
         "datePublished": {{ pub.year | append: "" | jsonify | replace: '</', '<\/' }},
         "author": [
-          {%- for author_name in pub.authors_plain -%}
+          {%- for author in pub.authors -%}
           {
             "@type": "Person",
-            "name": {{ author_name | jsonify | replace: '</', '<\/' }}
+            "name": {{ author.name | jsonify | replace: '</', '<\/' }}
           }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ],

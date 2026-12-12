@@ -22,7 +22,6 @@
     inset-block-start: var(--page-block);
     max-block-size: calc(100dvh - 2 * var(--page-block));
     overflow-y: auto;
-    overscroll-behavior: contain;
     /* The scroll box clips its overflow, so give the icon hit areas and
        focus rings that reach past the text edge room inside it. */
     margin-inline-start: -0.75rem;
@@ -111,10 +110,10 @@
   .email-text {
     font-size: var(--text-ui);
     color: var(--color-text-muted);
-    -webkit-user-select: none;
-    user-select: none;
-    pointer-events: none;
-    cursor: default;
+  }
+
+  .email-text wbr {
+    display: none;
   }
 
   .social-nav {
@@ -226,6 +225,19 @@
 
     .social-nav {
       margin-block-start: 1rem;
+    }
+  }
+}
+
+@media screen and (max-width: 22rem) {
+  @layer layout {
+    .email-text {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .email-text wbr {
+      display: inline;
     }
   }
 }

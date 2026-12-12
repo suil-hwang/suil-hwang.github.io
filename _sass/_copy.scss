@@ -1,0 +1,82 @@
+@layer components {
+  .copy-control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Reserve the button's space while the copy module loads. */
+  .copy-control[hidden] {
+    visibility: hidden;
+  }
+
+  .copy-button {
+    min-inline-size: 1.75rem;
+    min-block-size: 1.75rem;
+    padding: 0.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: var(--text-meta);
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .copy-icon-done {
+    display: none;
+  }
+
+  .copy-button[data-copied] .copy-icon-default {
+    display: none;
+  }
+
+  .copy-button[data-copied] .copy-icon-done {
+    display: inline-flex;
+  }
+
+  .copy-button[data-copied] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .copy-button[data-failed] {
+    border-color: var(--color-note);
+    color: var(--color-note);
+  }
+
+  .copy-tip {
+    position: absolute;
+    inset-block-end: calc(100% + 0.25rem);
+    inset-inline-end: 0;
+    z-index: 10;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-strong);
+    color: var(--color-bg);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .copy-button[data-copied] + .copy-tip,
+  .copy-button[data-failed] + .copy-tip {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  @layer components {
+    .copy-button {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+}

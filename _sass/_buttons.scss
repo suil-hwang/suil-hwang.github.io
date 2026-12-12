@@ -1,0 +1,23 @@
+@layer components {
+  .pub-btn,
+  .copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+  }
+
+  .pub-btn:hover,
+  .pub-btn:focus-visible,
+  .copy-button:hover,
+  .copy-button:focus-visible {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  .pub-btn:active,
+  .copy-button:active {
+    transform: scale(0.98);
+  }
+}

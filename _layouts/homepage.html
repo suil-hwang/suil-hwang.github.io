@@ -32,10 +32,9 @@
       href="{{ '/assets/img/og-image.png' | relative_url }}"
     />
 
-    {%- assign asset_version = site.time | date: '%s' -%}
     <link
       rel="stylesheet"
-      href="{{ '/assets/css/main.css' | relative_url }}?v={{ asset_version }}"
+      href="{{ '/assets/css/main.css' | relative_url }}"
     />
 
     {% include profile-json-ld.html %}
@@ -86,8 +85,8 @@
 
           {% if site.email %}
           <div class="contact">
-            <span id="contact-email" class="email-text">{{ site.email | escape }}</span>
-            <span class="copy-control">
+            <span id="contact-email" class="email-text">{{ site.email | escape | replace: '@', '@<wbr>' }}</span>
+            <span class="copy-control" hidden>
               <button
                 type="button"
                 class="copy-button"
@@ -134,17 +133,12 @@
       {% endif %}
     </div>
 
-    <script
-      type="module"
-      src="{{ '/assets/js/copy.js' | relative_url }}?v={{ asset_version }}"
-    ></script>
+    {% if site.email %}
+    <script type="module" src="{{ '/assets/js/copy.js' | relative_url }}"></script>
+    {% endif %}
 
-    {%- assign interactive_figures = site.data.publications.main | where_exp: "pub", "pub.figure_data" -%}
-    {% if interactive_figures.size > 0 %}
-    <script
-      type="module"
-      src="{{ '/assets/js/sqs-figure.js' | relative_url }}?v={{ asset_version }}"
-    ></script>
+    {% if content contains 'data-sqs-figure' %}
+    <script type="module" src="{{ '/assets/js/sqs-figure.js' | relative_url }}"></script>
     {% endif %}
 
     {% if site.google_analytics and jekyll.environment == "production" %}
